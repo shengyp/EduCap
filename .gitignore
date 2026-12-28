@@ -1,0 +1,8 @@
+data/
+vendor/
+__pycache__/
+*.log
+.venv/
+*.sqlite3*
+.env*
+node_modules/
