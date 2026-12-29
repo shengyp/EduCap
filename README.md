@@ -1,4 +1,15 @@
-# EduCap
+# EduCap · 知集
+
+## [下载 Windows 64 位免安装包](https://github.com/shengyp/EduCap/releases/latest/download/EduCap-Windows-x64.zip)
+
+1. 下载后右键选择「全部解压」，放在可写的文件夹中。请勿在压缩包里直接运行。
+2. 双击 **EduCap.cmd**，保留启动窗口。浏览器会自动打开，若未打开请访问 http://127.0.0.1:1797/ 。
+3. 第一次使用请创建自己的管理员账号。退出时在启动窗口按 Ctrl+C。
+
+每台电脑独立存储数据。不要把本机网址发给别人作为共享服务地址。升级前先停止旧版并备份 data，再将整个 data 文件夹复制到新解压的目录中。若端口已占用，请先关闭旧版。
+
+GitHub 的 Code → Download ZIP 只包含源码。需要开发或自行安装时按下方说明操作。
+
 ## 知集本地版
 
 安装 Python 3.11 后，Windows 双击 start.cmd，打开 http://127.0.0.1:1797/ 。如果服务已启动，直接打开网址即可。手动启动的窗口按 Ctrl+C 停止。仅监听本机，不会修改主站、Nginx 或原有的 1796 演示页面。
@@ -27,3 +38,4 @@
     python browser_test.py
 
 测试使用临时数据库。未发布数据集时展示示例卡片。原版演示不会写入数据库。
+
