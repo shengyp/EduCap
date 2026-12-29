@@ -41,8 +41,89 @@ dialog{width:min(540px,94vw);max-height:88vh}dialog label{display:block;height:a
 .dataset .bottom .push svg{color:inherit}.dataset:hover .bottom .push,.dataset:focus-visible .bottom .push{color:#245fc8}.dataset strong,.quick b{color:#202c3d}.summary{color:#556477}.chips span{background:#f3f5f7;color:#465669}.score i{background:#617f9e}
 body.locked header,body.locked main,body.locked dialog button[aria-label="关闭"]{display:none}
 body.locked dialog{max-width:430px}body.locked dialog::backdrop{background:#f3f6fa}
-</style><body class="locked">
-<header><div class="top"><div class="mark"><svg viewBox="0 0 36 36"><path fill="#204fd0" d="M1 24l17-9 17 9-17 10z"/><path fill="#5792fa" d="M1 17l17-9 17 9-17 10z"/><path fill="#234ed3" d="M1 10l17-9 17 9-17 10z"/><path fill="#90dcff" d="M1 10l17 3 17-3-17 10z"/></svg>知集 <b>EduData</b></div><nav></nav><button class="push" onclick="showDemo()">原版演示</button><button id="guide">使用指南</button><button id="tasks">我的待办</button><button id="user"><span class="avatar">陈</span><span class="wide">陈老师</span></button></div></header>
+#collectGuide{border-top:1px solid #dde4ec;margin-top:18px;padding-top:16px}
+#collectGuide select{width:auto;max-width:100%;background:white}
+#collectGuide p{line-height:1.75;color:#495a70;margin:8px 0;font-size:14px}
+#collectGuide b{color:#213348;margin-right:12px}
+#collectGuide .line{flex-wrap:wrap;gap:10px}
+#session .entryGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:0 12px}
+#session small{display:block;line-height:1.6}
+#traceCheck{white-space:pre-line;line-height:1.7}
+dialog:has(#bulk){width:min(690px,94vw)}#bulkFile{display:block;margin:10px 0;width:100%}#bulk article{white-space:pre-wrap}#bulk select{min-width:0}#bulkResults .note{font-weight:600}header{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.96);backdrop-filter:blur(12px);border-bottom:1px solid #e2e8ee}
+.top{width:min(1260px,96%);gap:16px;flex-wrap:nowrap}.top nav{position:relative;gap:5px;margin:0 auto 0 4px;flex-wrap:nowrap;align-items:center;overflow-x:auto;scrollbar-width:none}
+.top nav button{padding:0 12px;white-space:nowrap;height:40px;border-radius:8px;transition:color .18s,background .18s;position:relative}
+.top nav button:hover{background:#f3f6fa}.top nav button.active{background:#eef4ff;color:#2155be}.top nav .active:after{display:none}
+.top nav i{position:absolute;bottom:3px;height:3px;background:#315ebd;border-radius:5px;transition:transform .28s,width .28s;left:0}
+.top>button{white-space:nowrap;font-size:13px}.top>.push{margin-left:0}
+main{animation:enter .28s ease-out}@keyframes enter{from{opacity:.5;transform:translateY(5px)}to{opacity:1;transform:none}}
+#landing{position:relative;isolation:isolate;margin:30px 0 28px;padding:38px 42px;background:linear-gradient(110deg,#f4f7fc,#edf3fb);border:1px solid #dfe8f4;border-radius:18px;overflow:hidden}
+#landing canvas{position:absolute;right:-3%;width:45%;height:100%;top:0;z-index:-1}
+#landing h1{font-size:clamp(25px,3vw,38px);letter-spacing:-1px;margin:9px 0}
+#landing p{margin:0 0 22px;color:#4e627b;max-width:65%}
+#landing small{letter-spacing:2px;font-size:12px;color:#42659a;font-weight:600}
+#landing .btn{background:white}#landing .primary{background:#245ac6}
+#sectionTitle{margin:22px 0 16px;font-size:21px}
+#filters select{max-width:155px;text-overflow:ellipsis}
+dialog:has(#revision){width:min(730px,94vw)}
+#keepList{max-height:260px;overflow:auto}#keepList label{display:flex;height:auto;align-items:flex-start;gap:9px;padding:10px;background:#f5f8fc;border-radius:7px;color:#263c56;margin:6px 0;cursor:pointer}
+#lab,#testResult:not(:empty){padding:22px;border:1px solid #dce4ee;border-radius:12px;margin:20px 0}
+#lab label{display:block;height:auto;margin:12px 0;border:none;padding:0;color:#415775}
+#lab input,#lab select{display:block;width:100%;margin-top:6px}#lab p,#testResult p{color:#546680;font-size:14px}
+#testModes{margin-top:22px;border-bottom:1px solid #dde5ee;padding-bottom:12px}
+.metricGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:12px;margin:18px 0}
+.metricGrid div{background:#f4f7fb;padding:12px;border-radius:9px}.metricGrid b{font-size:21px}
+#testResult td{white-space:pre-wrap;min-width:93px;overflow-wrap:anywhere}#testResult{scroll-margin:105px}
+@media(max-width:1160px){.top{height:auto;flex-wrap:wrap;padding:12px 0 0;gap:8px 14px}.top nav{order:5;width:100%;margin:0;height:53px}.top>.push{margin-left:auto}}
+@media(max-width:680px){.top{width:94%;gap:5px 10px}.top nav button{font-size:14px;padding:0 10px}.top>.mark b,.top nav svg,#landing canvas{display:none}#landing{padding:22px;margin-top:18px}#landing p{max-width:none}.top>button{font-size:12px}#filters select{max-width:135px}}
+@media(prefers-reduced-motion:reduce){.top nav i,.top nav button,main{transition:none;animation:none}}
+/* Site-wide navigation and workspace */
+html,body{background:#f6faff;min-height:100vh}
+header{background:#fff;backdrop-filter:none;border-bottom:1px solid #cfdeed;box-shadow:0 2px 8px #32537006}
+header .top{width:min(1140px,94%);height:68px;padding:0;gap:20px;flex-wrap:nowrap}
+header .top .mark{cursor:pointer}
+header .top>button{background:transparent}
+#omnibox{position:relative;flex:1;max-width:465px;margin:0 auto 0 18px}
+#omnibox label{background:#f2f7fc;border:1px solid #dae6f2;height:40px;border-radius:10px;display:flex;margin:0;padding:0 13px;color:#637b98}
+#omnibox label:focus-within{background:white;border-color:#7197ce;box-shadow:0 0 0 3px #eaf2ff}
+#omnibox input{flex:1;background:transparent;font-size:14px}
+#omnibox kbd{border:1px solid #d4e0ee;background:white;padding:0 6px;border-radius:4px;color:#637991;font:12px/20px system-ui}
+#allResults{position:absolute;left:0;top:46px;width:min(560px,82vw);max-height:60vh;overflow:auto;padding:9px;background:white;border-radius:12px;border:1px solid #d9e5f2;box-shadow:0 10px 28px #1e3f6521;z-index:20}
+#allResults button{display:flex;width:100%;justify-content:flex-start;gap:12px;text-align:left;padding:10px;border-radius:7px}
+#allResults button span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1}
+#allResults button small{color:#426495;min-width:65px}
+#allResults button:hover,#allResults button[aria-selected=true]{background:#edf5ff;color:#1f56a3}
+#allResults>small{padding:6px 10px}
+.sitebar{background:#f9fcff;border-top:1px solid #ebf1f8}
+.sitebar nav{position:relative;width:min(1140px,94%);height:49px;margin:auto;display:flex;flex-wrap:nowrap;gap:clamp(6px,2.4vw,32px);align-items:stretch;overflow-x:auto;scrollbar-width:none}
+.sitebar nav button{position:relative;white-space:nowrap;flex:none;padding:0 12px;height:100%;background:none;color:#475e77;font-size:15px;transition:color .2s,background .2s}
+.sitebar nav button.active,.sitebar nav button:hover{background:#eaf3ff;color:#1c57ac}
+.sitebar nav .active:after{display:none}
+.sitebar nav i{position:absolute;bottom:0;left:0;height:3px;border-radius:3px 3px 0 0;background:#346ac1;transition:transform .26s,width .26s}
+#landing{background:#f6faff;border:0;padding:34px 0 26px;margin:0 0 20px;border-radius:0;border-bottom:1px solid #d6e4f1}
+#landing canvas{opacity:.75}
+main .scroll,#lab,#testResult:not(:empty),#steps,#search,.quick,.quick:first-child,.dataset,#filters select{background:white}
+#steps,#lab,#testResult:not(:empty),.scroll,#search{border:1px solid #d6e4f1}
+#crumb button:not(.on):not([aria-pressed=true]),#export,#actions .link,#years button:not([aria-pressed=true]),#sectionTitle button,#filters .link,#collectGuide .link,#heading .link{background:transparent}
+#crumb button.on,#crumb button[aria-pressed=true],#years button[aria-pressed=true]{background:#dceaff;color:#174f9e}
+#lab,#testResult,#steps,article{scroll-margin-top:130px}
+@media(max-width:970px){header .top{gap:12px}header #omnibox{margin-left:0}#omnibox kbd,.top .wide,.top>.mark b{display:none}}
+@media(max-width:740px){header .top{flex-wrap:wrap;height:auto;padding:10px 0;gap:7px 12px}header .top>.push{margin-left:auto}#omnibox{order:3;flex-basis:100%;max-width:none}#allResults{width:100%}.sitebar nav{height:44px;gap:6px}.sitebar nav button{padding:0 9px;font-size:14px}#landing{padding:22px 0 16px}#lab,#testResult,#steps,article{scroll-margin-top:160px}}
+@media(max-width:390px){header .top{gap:6px}header .top .mark{font-size:17px}.top .mark svg{width:25px}}
+@media(prefers-reduced-motion:reduce){.sitebar nav i{transition:none}}
+#examples button{background:transparent}.sitebar nav{scroll-padding-inline:16px}#globalInput{width:100%}/* Floating navigation */
+header{top:0;background:transparent;border:0;box-shadow:none;pointer-events:none;padding-bottom:10px}
+header .top,.sitebar{pointer-events:auto}
+header .top{height:62px;position:relative}
+header .top:before{content:"";position:absolute;inset:0 -3vw -8px;z-index:-1;background:linear-gradient(#f6faff 82%,transparent);pointer-events:none}
+header .sitebar{width:min(1140px,94%);margin:4px auto 0;padding:5px 12px;box-sizing:border-box;background:rgba(255,255,255,.94);backdrop-filter:blur(16px);border:1px solid #dce7f2;border-radius:30px;box-shadow:0 6px 19px #24466a10,0 2px 4px #24466a06}
+header .sitebar nav{height:42px;width:100%;gap:8px}
+header .sitebar nav button{flex:1 0 auto;border-radius:24px;padding:0 16px}
+header .sitebar nav button.active{background:#eaf3ff}
+header .sitebar nav i{height:2px;bottom:1px;background:linear-gradient(to right,transparent 37%,#4579c6 37% 63%,transparent 63%)}
+header .top>button{background:transparent}
+#omnibox{z-index:25}
+@media(max-width:740px){header .top{height:auto;padding-bottom:4px}header .sitebar{padding:4px 5px}header .sitebar nav{height:38px;gap:3px}header .sitebar nav button{padding:0 12px}}</style><body class="locked">
+<header><div class="top"><div class="mark"><svg viewBox="0 0 36 36"><path fill="#204fd0" d="M1 24l17-9 17 9-17 10z"/><path fill="#5792fa" d="M1 17l17-9 17 9-17 10z"/><path fill="#234ed3" d="M1 10l17-9 17 9-17 10z"/><path fill="#90dcff" d="M1 10l17 3 17-3-17 10z"/></svg>知集 <b>EduData</b></div><div id="omnibox"><label><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input type="search" id="globalInput" role="combobox" aria-label="全站搜索" aria-expanded="false" aria-controls="allResults" autocomplete="off" placeholder="全站搜索数据集、素材、任务和报告"><kbd>Ctrl K</kbd></label><div id="allResults" role="listbox" hidden></div></div><button class="push" onclick="showDemo()">原版演示</button><button id="guide">使用指南</button><button id="tasks">我的待办</button><button id="user"><span class="avatar">陈</span><span class="wide">陈老师</span></button></div><div class="sitebar"><nav aria-label="主导航"></nav></div></header>
 <main><div class="hero"><canvas></canvas><h1>教育技术多形态数据集</h1><p>按五类用途查找已发布的数据集，预览样本、下载版本或关联评测。</p></div>
 <div id="heading"></div><div id="examples" hidden style="margin:16px 0;color:#526780;font-size:14px">当前展示原版示例，发布首个数据集后自动切换到本地数据。 <button class="link" onclick="switchTo(0)">前往数据收集 →</button></div><input type="file" multiple hidden id="picker" onchange="received(this.files);this.value=''"><div id="intake" hidden></div><div id="crumb"></div><div id="steps" hidden></div><div class="line tools"><label id="search"><input type="search" aria-label="搜索"></label><div id="filters"></div><span class="push" id="count"></span><button id="export">导出清单</button><div id="actions"></div></div><div id="years" hidden></div><div id="bench" hidden></div><div id="extra"></div><div id="cards"></div><div class="scroll"><table><thead></thead><tbody></tbody></table></div><footer class="line">教育技术学课程组<span class="push">本地工作区 · 数据保存在本机</span></footer></main>
 <dialog><div class="line"><h2></h2><button class="push" onclick="this.closest('dialog').close()" aria-label="关闭">✕</button></div><section></section></dialog><div hidden id="toast" role="status"></div>
@@ -150,55 +231,263 @@ function form(title,html,verb,fn){
 }
 function warn(msg){let x=$('#error');if(!x){x=document.createElement('p');x.id='error';$('section').prepend(x)}x.textContent=msg;x.scrollIntoView({block:'nearest'})}
 function modal(title,html){$('h2').textContent=title;$('section').innerHTML=html;if(!d.open)d.showModal();d.scrollTop=0}
-function switchTo(n,k=0){
- if(location.protocol.startsWith('http'))window.history.replaceState(null,'',location.pathname+(n===0?'#collect':n===2?'#benchmarks':''))
+
+const routes=['collect','library','benchmarks','settings','home','tests']
+const globalInput=$('#globalInput'),globalPanel=$('#allResults')
+let results=[],cursor=-1
+function hideResults(){
+ globalPanel.hidden=true
+ globalInput.setAttribute('aria-expanded','false')
+ globalInput.removeAttribute('aria-activedescendant')
+ cursor=-1
+}
+function openResult(i){
+ const item=results[i]
+ if(!item)return
+ hideResults();globalInput.value='';globalInput.blur();item.go()
+}
+function findAll(){
+ if(!me)return
+ const term=globalInput.value.trim().toLowerCase()
+ if(!term)return hideResults()
+ results=[]
+ function add(kind,title,terms,go){
+  const label=String(title)
+  const at=label.toLowerCase().indexOf(term)
+  if(at<0&&!terms.some(t=>String(t??'').toLowerCase().includes(term)))return
+  results.push({kind,title:label,go,rank:at===0?0:at>0?1:2})
+ }
+ for(const b of document.querySelectorAll('nav button'))add('页面',b.textContent,[],()=>switchTo(+b.dataset.n))
+ sets.forEach((x,i)=>add(showingExamples?'示例集':'数据集',full(x),[types[x.k],spec(x)[0],x.src,x.author,x.note,descriptions.get(x)],()=>{switchTo(1);preview(i)}))
+ sources.forEach(x=>add('素材',x.name,[x.type,x.src,x.batch,x.session,x.author,x.text,x.draft],()=>{switchTo(0);inspect(visible.indexOf(x))}))
+ samples.forEach(x=>add(states[x.status],x.name+' · '+x.position,[x.src.name,x.editor,...x.values],()=>{switchTo(0,x.status);inspect(visible.indexOf(x))}))
+ campaigns.forEach(t=>add('众包征集',t.name,[t.instruction,t.type,t.owner],()=>{switchTo(0);campaignView(t.id)}))
+ tasksData.forEach(t=>add('评测任务',t.name,[t.model,...t.dims],()=>{taskTab(true);viewTask(t.id)}))
+ reports.forEach((r,i)=>add(showingExamples?'示例报告':'评测报告',r[0]+' · '+r[3]+' · '+r[2],r,()=>{taskTab(false);comparison(i)}))
+ runs.forEach(r=>add('测试报告',r.label,[r.date],()=>{switchTo(5);displayRun(r)}))
+ results.sort((a,b)=>a.rank-b.rank)
+ cursor=-1
+ globalPanel.innerHTML='<small>'+(results.length?'共 '+results.length+' 条结果'+(results.length>40?'，显示前 40 条，请细化关键词':''):'未找到相关内容，请更换关键词')+'</small>'+results.slice(0,40).map((x,i)=>'<button type="button" role="option" tabindex="-1" id="hit'+i+'" onclick="openResult('+i+')"><small>'+esc(x.kind)+'</small><span>'+esc(x.title)+'</span>'+icon('arrow')+'</button>').join('')
+ globalPanel.hidden=false;globalPanel.scrollTop=0
+ globalInput.setAttribute('aria-expanded','true')
+ globalInput.removeAttribute('aria-activedescendant')
+}
+globalInput.oninput=globalInput.onfocus=findAll
+globalInput.onkeydown=e=>{
+ if(e.isComposing)return
+ if(e.key==='Escape'){hideResults();globalInput.blur();return}
+ const n=Math.min(results.length,40)
+ if(!n||globalPanel.hidden)return
+ if(e.key==='Enter'){e.preventDefault();openResult(Math.max(0,cursor));return}
+ if(!['ArrowDown','ArrowUp'].includes(e.key))return
+ e.preventDefault()
+ if(cursor>=0)$('#hit'+cursor).removeAttribute('aria-selected')
+ cursor=(cursor<0?(e.key==='ArrowDown'?0:n-1):(cursor+(e.key==='ArrowDown'?1:-1)+n)%n)
+ const el=$('#hit'+cursor)
+ el.setAttribute('aria-selected','true')
+ globalInput.setAttribute('aria-activedescendant',el.id)
+ el.scrollIntoView({block:'nearest'})
+}
+document.addEventListener('pointerdown',e=>{if(!e.target.closest('#omnibox'))hideResults()})
+document.addEventListener('focusin',e=>{if(!e.target.closest('#omnibox'))hideResults()})
+document.addEventListener('keydown',e=>{
+ if(me&&!d.open&&(e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){
+  e.preventDefault();globalInput.focus();globalInput.select()
+ }
+})
+$('.mark').onclick=()=>switchTo(4)
+
+function alignNav(){
+ const el=$('nav .active'),line=$('nav i')
+ if(!el||!line)return
+ line.style.width=el.offsetWidth+'px';line.style.transform='translateX('+el.offsetLeft+'px)'
+}
+window.addEventListener('resize',alignNav)
+function routeNav(n){
+ hideResults();globalInput.value=''
+ const nav=$('nav')
+ if(!nav.querySelector('i')||!!nav.querySelector('[data-n="3"]')!==me.admin){
+ nav.innerHTML=[[4,'首页','layers'],[0,'数据收集','folder'],[1,'数据集库','guide'],[2,'师生机 Benchmark','chart'],[5,'数据集测试','tasks'],...(me.admin?[[3,'系统设置','mesh']]:[])].map(([j,t,g])=>'<button data-n="'+j+'" onclick="switchTo('+j+')">'+icon(g)+t+'</button>').join('')+'<i></i>'
+ }
+ nav.querySelectorAll('button').forEach(el=>{el.classList.toggle('active',+el.dataset.n===n);el.setAttribute('aria-current',+el.dataset.n===n?'page':'false')})
+ alignNav()
+ const el=$('nav .active')
+ if(el)nav.scrollLeft=Math.max(0,el.offsetLeft-(nav.clientWidth-el.offsetWidth)/2)
+ document.title=['数据收集','数据集库','师生机 Benchmark','系统设置','首页','数据集测试'][n]+' · 知集'
+}
+function libraryTools(n){
+ limit=6
+ const isHome=n===4
+ if(isHome){
+ $('#heading').innerHTML='<div id="landing"><small>EDUDATA　 /　知集</small><h1>教育技术数据工作台</h1><p>从教学资料到可复用的数据集，跟踪每次修订，用评测检验学习成果。</p><div class="line">'+btn('收集资料','switchTo(0)','btn primary')+btn('测试数据集','switchTo(5)')+'</div><canvas width="1050" height="500"></canvas></div><div id="sectionTitle" class="line"><b>探索数据集</b>'+btn('进入数据集库 →','switchTo(1)','link push')+'</div>'
+ $('#landing canvas').getContext('2d').drawImage(canvas,0,0)
+ }
+ q.placeholder='在数据集内筛选名称、来源或模板'
+ $('#filters').innerHTML='<select aria-label="样本规模" onchange="filters.size=this.value;render()"><option value="">全部规模</option><option value="s">100 条以下</option><option value="m">100–999 条</option><option value="l">1000 条及以上</option></select><select aria-label="版本筛选" onchange="filters.multi=this.selectedIndex;render()"><option>全部版本状态</option><option>有历史版本</option></select><select aria-label="排序" onchange="filters.sort=this.selectedIndex;render()"><option>最近发布</option><option>样本量从高到低</option><option>名称顺序</option></select>'+btn('重置','switchTo('+n+')','link')
+}
+const family=s=>sets.filter(t=>t.name===s.name&&t.k===s.k)
+function versionPanel(i){
+ const s=sets[i]
+ if(!s.id)return ''
+ const all=family(s),newest=all[0]===s
+ return '<div class="note">'+(newest?'当前版本':'历史版本')+' · '+esc(s.date||'早期版本')+' · '+esc(s.author||'未记录发布人')+'<br>'+esc(s.note||'暂无说明')+(s.added!=null?'<br>新增 '+s.added+' 条 · 移出 '+s.removed+' 条':'')+'</div><div class="line">'+btn('版本历史 · '+all.length,'historyView('+i+')')+btn('测试此版本','testing('+s.id+')')+btn('浏览全部样本','rowPage('+i+',0)')+(teacher()?btn(newest?'更新数据集':'以此版恢复','revision('+i+')','btn primary'):'')+'</div>'
+}
+function historyView(i){
+ const s=sets[i]
+ modal(s.name+' · 版本历史',family(s).map((v,j)=>'<article><div class="line"><b>'+v.v+(j?'':' · 最新')+'</b>'+v.n+' 条'+btn('查看与下载','preview('+sets.indexOf(v)+')','push link')+'</div><small>'+esc(v.date||'')+' '+esc(v.author||'')+(v.base?' · 基于 '+v.base:'')+'</small>'+esc(v.note||'早期版本')+(v.added!=null?'　新增 '+v.added+' · 移出 '+v.removed:'')+'</article>').join(''))
+}
+function rowPage(i,start){
+ const s=sets[i]
+ modal(s.name+' '+s.v,btn('← 版本详情','preview('+i+')','link')+s.rows.slice(start,start+10).map((r,j)=>'<b>样本 '+(start+j+1)+'</b>'+articles(r)).join('')+'<div class="line">'+(start?btn('上一页','rowPage('+i+','+(start-10)+')'):'')+(start+10<s.n?btn('下一页','rowPage('+i+','+(start+10)+')'):'')+'</div>')
+}
+function revision(i,chosen){
+ const s=sets[i],all=family(s),version='v'+(all.length+1)+'.0'
+ const ready=chosen||samples.filter(x=>x.name===s.name&&x.status===4)
+ const rows=(a,old)=>a.map((x,j)=>'<label><input type="checkbox" data-old="'+old+'" value="'+j+'" checked><span>'+esc((old?columns(s).map(k=>x[k]):x.values).join(' / ').slice(0,180))+'</span></label>').join('')
+ modal('更新 · '+s.name,'<div id="revision"><p>基于 '+s.v+' 创建 '+version+'。取消勾选可从新版移出样本，所有旧版本仍可下载。</p><div id="keepList"><b>保留原样本 · '+s.n+'</b>'+rows(s.rows,1)+(ready.length?'<b>加入待发布样本 · '+ready.length+'</b>'+rows(ready,0):'')+'</div>'+field('更新说明',all[0]===s?'':'恢复至 '+s.v,false)+'<div id="releaseCount"></div><div class="line">'+btn('发布新版本','saveRevision()','btn primary')+btn('导入新增样本','appendRows('+i+')')+'</div><small>新增数据须先送审。导入前请先发布需要保留的修改。</small></div>')
+ const selected=old=>Array.from(document.querySelectorAll('#keepList input[data-old="'+old+'"]:checked'),e=>+e.value)
+ const update=()=>$('#releaseCount').textContent='保留 '+selected(1).length+' 条 · 新增 '+selected(0).length+' 条 · 共 '+(selected(1).length+selected(0).length)+' 条'
+ $('#keepList').onchange=update;update()
+ window.saveRevision=()=>{
+ const add=selected(0).map(j=>ready[j])
+ send(add.length?'publish':'revise',{version,base:s.id,keep:selected(1),note:$('#revision input.field').value,refs:refs(add)},()=>{switchTo(1);preview(0)})
+ }
+}
+function appendRows(i){
+ const s=sets[i];bulkImport()
+ const kind=$('#bulk select')
+ kind.selectedIndex=s.k;kind.onchange()
+ $('#bulkVariant').selectedIndex=s.variant||0;$('#bulkVariant').onchange()
+ $('#bulk input.field').value=s.name
+}
+let runs=[],currentReport
+function testPage(id){
+ const real=showingExamples?[]:sets
+ $('#heading').innerHTML='<h1>数据集在线测试</h1><p>选择已发布的版本，或临时上传表格。临时文件仅用于本次检查，不写入素材库。</p><div id="lab"><label>测试数据<select id="testSource">'+real.map(s=>'<option value="'+s.id+'">'+esc(full(s))+'</option>').join('')+'<option value="">上传临时表格</option></select></label><label id="localFile">CSV、TSV 或 XLSX · 最多 500 行，首行为列名<input type="file" accept=".csv,.tsv,.xlsx"></label><div id="testModes" class="line"></div><div id="testPanel"></div></div><div id="testResult"></div>'
+ const target=$('#testSource')
+ if(id)target.value=id
+ target.onchange=()=>{$('#localFile').hidden=!!target.value;changeMode('quality')}
+ target.onchange()
+ q.placeholder='搜索我的测试报告'
+}
+function testing(id){switchTo(5);testPage(id)}
+function changeMode(mode){
+ const s=sets.find(x=>x.id===+$('#testSource').value)
+ $('#testResult').innerHTML=''
+ $('#testModes').innerHTML=[['quality','数据质量'],['search','检索试验'],['model','模型效果对比']].map(([k,t])=>btn(t,"changeMode('"+k+"')",mode===k?'btn primary':'btn')).join('')
+ const help={
+ quality:'逐行检查空字段、规范化后的重复行、首列相同但其他字段不同的记录和疑似个人信息。命中规则后请人工核对。',
+ search:'输入实际使用时会提出的问题。按单字和相邻双字的 BM25 分数显示前 10 条匹配片段。分数用于本次排序，不代表语义准确率。',
+ model:'用同一份独立测试集评估训练前后的两个模型。下载模板后分别运行模型，只填写预测结果，保留样本编号。上传两份结果，比较完全匹配率和字符 F1。平台不自动训练或调用模型。'
+ }
+ let html='<p>'+help[mode]+'</p>'
+ if(mode==='search')html+=field('查询内容')
+ if(mode==='model'){
+ if(!s||s.n>500||columns(s).length<2){$('#testPanel').innerHTML=html+'<div class="note">请选择已发布、有输入和参考答案的版本（最多 500 条）。建议使用未参与训练的问答测试集。</div>';return}
+ const keys=columns(s)
+ html+=select('参考答案列',keys,keys.find(k=>/标准答案|示范回答|优选回答|结论|教师模型输出|知识片段/.test(k))||keys.at(-1))+btn('下载预测模板 CSV','predictionTemplate()','link')+'<small>模板只含输入列和空白预测列，请确认输入中没有泄露答案。</small>'+select('输入列',keys,keys[0])+'<div class="pair">'+field('模型或实验名称','基线')+field('对比实验名称（可选）','更新后',false)+'</div><div class="pair"><label>基线预测文件<input type="file" accept=".csv,.tsv,.xlsx"></label><label>对比预测文件（可选）<input type="file" accept=".csv,.tsv,.xlsx"></label></div>'
+ }
+ $('#testPanel').innerHTML=html+btn(mode==='search'?'检索样本':'运行测试',"runCheck('"+mode+"')",'btn primary')
+}
+function predictionTemplate(){
+ const s=sets.find(x=>x.id===+$('#testSource').value),[ref,input]=document.querySelectorAll('#testPanel select')
+ if(ref.value===input.value)return toast('输入列与答案列须不同')
+ save(full(s)+'-预测.csv',csv([['样本编号','输入','预测结果'],...s.rows.map((r,i)=>[s.id+'-'+(i+1),r[input.value],''])]))
+}
+function runCheck(mode){
+ const id=+$('#testSource').value||null,files=Array.from(document.querySelectorAll('#testPanel input[type=file]'),x=>x.files[0])
+ const payload={mode,id,query:$('#testPanel input.field')?.value}
+ if(mode==='model'){
+ const [model,other]=document.querySelectorAll('#testPanel input.field')
+ const [ref,input]=document.querySelectorAll('#testPanel select')
+ if(input.value===ref.value)return toast('输入列与答案列须不同')
+ if(!files[0])return toast('请先上传基线预测文件')
+ Object.assign(payload,{column:ref.value,model:model.value,other:other.value})
+ }else if(!id){
+ files.push($('#localFile input').files[0])
+ if(!files[0])return toast('请选择测试表格')
+ }
+ send('diagnose',payload,r=>{
+ if(id&&mode!=='search'){runs.unshift(r.preview);runs=runs.slice(0,15);render()}
+ displayRun(r.preview)
+ },files)
+}
+function displayRun(r){
+ currentReport=r
+ const grid=Object.entries(r.metrics).map(([k,v])=>'<div><small>'+esc(k)+'</small><b>'+esc(v)+'</b></div>').join('')
+ $('#testResult').innerHTML='<div class="line"><b>'+esc(r.label)+'</b>'+btn('下载完整报告','downloadRun()','link push')+'</div><div class="metricGrid">'+grid+'</div>'+
+ (r.mode==='model'?'<p>完全匹配忽略空白、大小写和全半角差异。字符 F1 衡量字符重合，不判定语义。仅当模型、训练设置和测试条件可比时才能讨论数据集带来的影响。</p>':'')+
+ (r.detail.length?'<div class="scroll"><table><thead><tr>'+r.headers.map(x=>'<th>'+esc(x)+'</th>').join('')+'</tr></thead><tbody>'+r.detail.slice(0,30).map(row=>'<tr>'+row.map(x=>'<td>'+esc(String(x).slice(0,350))+'</td>').join('')+'</tr>').join('')+'</tbody></table></div><small>页面最多显示 30 行，完整明细请下载。</small>':'<p>'+(r.mode==='search'?'未找到匹配片段，请更换查询词。':'本次检查未发现规则命中项。')+'</p>')
+ $('#testResult').scrollIntoView({block:'nearest'})
+}
+function downloadRun(){
+ const r=currentReport
+ save('数据集测试报告.csv',csv([['测试对象',r.label],['时间',r.date],...Object.entries(r.metrics),[],r.headers,...r.detail]))
+}
+function testHistory(){
+ const list=runs.filter(x=>matches([x.label,x.date]))
+ $('#count').textContent='我的近期报告 · '+list.length
+ $('#cards').innerHTML=list.map(r=>'<button class="dataset" onclick="displayRun(runs['+runs.indexOf(r)+'])"><span class="meta">'+(r.mode==='model'?'模型效果':'数据质量')+'<small>'+r.date+'</small></span><strong>'+esc(r.label)+'</strong><span class="summary">'+esc(Object.entries(r.metrics).slice(0,2).map(a=>a.join(' ')).join(' · '))+'</span></button>').join('')||'<div class="empty">已发布版本的质量检查与模型评测会保留最近 15 份报告。</div>'
+}
+function switchTo(n,k=0,back=false){
+ if(n===3&&!me.admin)n=4
+ if(!back&&location.hash!=='#'+routes[n])window.history.pushState(null,'','#'+routes[n])
+ if(page!==n&&!matchMedia('(prefers-reduced-motion: reduce)').matches)$('main').animate([{opacity:.45,transform:'translateY(5px)'},{opacity:1,transform:'none'}],{duration:240})
+ window.scrollTo(0,0)
  d.close();page=n;stage=k;$("#steps").hidden=n!==0;if(!n)showSteps();cat=-1;q.value=query='';filters={};pick.clear()
- $('nav').innerHTML=['数据收集','数据集库','师生机 Benchmark',...(me.admin?['系统设置']:[])].map((t,i)=>btn(icon(['folder','layers','chart','tasks'][i])+t,'switchTo('+i+')',page===i?'active':'')).join('')
- $('#examples').hidden=!showingExamples||![1,2].includes(n)
+ routeNav(n)
+ $('#examples').hidden=!showingExamples||![1,2,4].includes(n)
  $('#intake').hidden=n!==0||k!==0
  if(!n&&!k)intake()
  if(!n&&k)$('#heading p')?.remove()
  $('.hero').hidden=n!==1
  $('#heading').innerHTML=n===1?'':'<h1>'+['数据收集','','师生机 Benchmark','系统设置'][n]+'</h1><p>'+['把已有资料整理成可审核的样本。原始文件与整理稿分开保留。','','登记已有的教师评价、学生反馈与模型结果，按数据集版本比较。','教育技术学课程组 · 角色与操作记录'][n]+'</p>'
  if(!n&&k)$('#heading p').textContent=['','补齐缺失的字段或按审核意见修正。','完成标注后可暂存或提交给教师审核。','审核人须与提交人不同。','勾选同一数据集的样本发布版本。','查看已发布的版本和样本。'][k]
+ if(n===0&&!k&&teacher())$('#heading h1').innerHTML='<span class="line">数据收集'+btn('表格批量建库','bulkImport()','push btn primary')+'</span>'
  $('#user').innerHTML='<span class="avatar">'+who()[0]+'</span><span>'+who()+'⌄</span>'
  q.placeholder=['搜索资料、来源或批次','搜索数据集或来源','搜索任务、报告或模型','搜索成员'][n]
  $('main').classList.toggle('benchMode',n===2)
  $('#bench').hidden=$('#years').hidden=n!==2
  if(n===2)setupBench()
- else $('#filters').innerHTML=n===0&&!stage?'<select aria-label="材料类型" onchange="filters.type=this.value;pick.clear();render()"><option value="">全部材料</option>'+opts(materials)+'</select>':''
+ else $('#filters').innerHTML=n===0&&!stage?'<select aria-label="材料类型" onchange="filters.type=this.value;pick.clear();render()"><option value="">全部材料</option>'+opts([...materials,'批量样本表'])+'</select>':''
+ if([4,1].includes(n))libraryTools(n)
+ if(n===5)testPage()
  render()
 }
 q.oninput=()=>{query=q.value;limit=6;pick.clear();render()}
 function table(h,rows){$('thead').innerHTML='<tr>'+h.map(x=>'<th>'+x+'</th>').join('')+'</tr>';$('tbody').innerHTML=rows.map(a=>'<tr>'+a.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')||'<tr><td class="empty" colspan="'+h.length+'">暂无匹配记录</td></tr>'}
 function render(){
- $('#cards').hidden=page!==1;$('.scroll').hidden=page===1
- $('#crumb').hidden=page>1;$('#extra').innerHTML=$('#actions').innerHTML=''
+ $('#cards').hidden=![1,4,5].includes(page);$('main>.scroll').hidden=[1,4,5].includes(page)
+ $('#crumb').hidden=page>1&&page!==4;$('#extra').innerHTML=$('#actions').innerHTML=''
  $('#export').hidden=page!==1
- if(page===1){
- let list=sets.filter((s,i)=>sets.findIndex(t=>t.name===s.name&&t.k===s.k)===i&&(cat<0||s.k===cat)&&matches([s.name,s.src,types[s.k],tags[s.k],descriptions.get(s)]))
+ if(page===5)return testHistory()
+ if(page===1||page===4){
+ let list=sets.filter((s,i)=>sets.findIndex(t=>t.name===s.name&&t.k===s.k)===i&&(cat<0||s.k===cat)&&matches([s.name,s.src,types[s.k],tags[s.k],descriptions.get(s),s.author,spec(s)[0]]))
+ list=list.filter(s=>(!filters.multi||family(s).length>1)&&(!filters.size||(s.n<100?'s':s.n<1000?'m':'l')===filters.size))
+ if(filters.sort===1)list.sort((a,b)=>b.n-a.n)
+ if(filters.sort===2)list.sort((a,b)=>a.name.localeCompare(b.name,'zh-CN'))
  let foot=list.length+' 个数据集 · '+fmt(list.reduce((a,s)=>a+s.n,0))+' 条样本'
  headers=['数据集名称','所属分类','资料来源','样本数','版本']
  $('#crumb').innerHTML=['全部',...types].map((t,i)=>'<button aria-pressed="'+(cat===i-1)+'" onclick="cat='+(i-1)+';render()">'+t+'</button>').join('')
  shown=list.map(s=>[s.name,types[s.k],s.src,s.n,s.v])
  $('#count').textContent=(showingExamples?'示例 · ':'')+foot;$('#export').disabled=!shown.length
- $('#cards').innerHTML=list.map(s=>{
- const i=sets.indexOf(s),desc=descriptions.get(s)||'来源于'+s.src+'，收录经确认的'+fields[s.k].join('、')+'。'
+ $('#cards').innerHTML=(page===4?list.slice(0,limit):list).map(s=>{
+ const i=sets.indexOf(s),desc=descriptions.get(s)||'来源于'+s.src+'，收录经确认的'+columns(s).join('、')+'。'
  return '<button class="dataset" onclick="preview('+i+')"><span class="meta"><span class="tile">'+icon(icons[s.k])+'</span>'+types[s.k]+'<small>'+esc(s.v)+'</small></span><strong>'+esc(s.name)+'</strong><span class="summary">'+esc(desc)+'</span><span class="bottom">'+icon('layers')+'<b>'+fmt(s.n)+'</b> 条样本<span class="push">查看详情 '+icon('arrow')+'</span></span></button>'
- }).join('')||(sets.length?'<div class="empty">没有匹配的数据集，请更换分类或关键词。</div>':'<div class="empty">还没有发布的数据集。<br>'+btn('前往数据收集','switchTo(0)','link')+'</div>')
+ }).join('')+(page===4&&list.length>limit?btn('查看更多（'+(list.length-limit)+'）','limit+=6;render()','btn more'):'')||(sets.length?'<div class="empty">没有匹配的数据集，请更换分类或关键词。</div>':'<div class="empty">还没有发布的数据集。<br>'+btn('前往数据收集','switchTo(0)','link')+'</div>')
  return
 
  }
  if(page===0){
  let pools=[sources,...states.slice(1).map((_,i)=>samples.filter(x=>x.status===i+1))]
  $('#crumb').innerHTML=states.map((t,i)=>btn(t+' <small>'+pools[i].length+'</small>','switchTo(0,'+i+')',stage===i?'on':'')).join('')
- visible=pools[stage].filter(x=>matches([x.name,x.id,stage?x.src.name:x.src,x.batch])&&(!filters.type||x.type===filters.type))
+ visible=pools[stage].filter(x=>matches([x.name,x.id,stage?x.src.name:x.src,x.batch,x.session,x.src?.batch,x.position])&&(!filters.type||x.type===filters.type))
  let canPick=teacher()&&[0,3,4].includes(stage)
  let check=i=>canPick?'<input aria-label="选择第'+(i+1)+'条" type="checkbox" '+(pick.has(visible[i])?'checked':'')+' onchange="choose('+i+',this.checked)">':''
- $('#actions').innerHTML=!stage&&activeBatch?btn(query===activeBatch?'显示全部':'最近一批',query===activeBatch?'switchTo(0)':'latestOnly()','link'):''
+ $('#actions').innerHTML=[0,3].includes(stage)&&activeBatch?btn(query===activeBatch?'显示全部':'最近一批',query===activeBatch?'switchTo(0,stage)':'latestOnly()','link'):''
  if(canPick&&pick.size)$('#extra').innerHTML='<div class="bar line">已选 '+pick.size+' 条'+btn('取消选择','pick.clear();render()','link')+(!stage?btn('检查与整理','organize()'):'')+btn(!stage?'用于建库':stage===3?'批量审核':'发布版本','batch()','btn primary push')+'</div>'
  let all=canPick&&visible.length?'<input aria-label="全选当前列表" type="checkbox" '+(visible.every(x=>pick.has(x))?'checked':'')+' onchange="visible.forEach(x=>this.checked?pick.add(x):pick.delete(x));render()"> ':''
- table(stage?[all+'目标数据集','构建类型','原始资料','提交人','操作']:[all+'资料名称','材料类型','批次','提交人','操作'],visible.map((x,i)=>[check(i)+btn(esc(x.name),'inspect('+i+')','textbtn'),esc(stage?types[x.k]:x.type),esc(stage?x.src.name:x.batch),esc(stage?x.editor:x.author),!stage?'<div class="ops">'+btn(x.draft?'查看整理稿':'查看','inspect('+i+')','link')+(teacher()&&x.scope!=='仅归档'?btn('用于建库','startOne('+i+')','link'):'')+'</div>':btn(stage===5?'查看版本':teacher()?['','修正','标注','审核','发布'][stage]:stage<3?['','修正','标注'][stage]:'查看','inspect('+i+')','link')]))
+ table(stage?[all+'目标数据集','构建类型','原始资料','提交人','操作']:[all+'资料名称','材料类型','批次','提交人','操作'],visible.map((x,i)=>[check(i)+btn(esc(x.name),'inspect('+i+')','textbtn'),esc(stage?spec(x)[0]:x.type)+(!stage&&x.parseInfo?'<small>'+esc(x.parseInfo)+'</small>':''),esc(stage?x.src.name:x.batch)+(stage?'<small>'+esc(x.position)+'</small>':''),esc(stage?x.editor:x.author),!stage?'<div class="ops">'+btn(x.draft?'查看整理稿':'查看','inspect('+i+')','link')+(teacher()&&x.scope!=='仅归档'?btn('用于建库','startOne('+i+')','link'):'')+'</div>':btn(stage===5?'查看版本':teacher()?['','修正','标注','审核','发布'][stage]:stage<3?['','修正','标注'][stage]:'查看','inspect('+i+')','link')]))
  }else if(page===2){return benchRender()
  }else{
  visible=members.filter(matches)
@@ -212,14 +501,130 @@ function logs(){modal('操作日志',history.map(s=>'<article>'+esc(s)+'</articl
 const uploadIcon='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V3m-5 5 5-5 5 5M3 15v5h18v-5"/></svg>'
 const quick=(ico,title,desc,fn)=>btn('<span class="tile">'+ico+'</span><span><b>'+title+'</b><small>'+desc+'</small></span>'+icon('arrow'),fn,'quick')
 let pending=[],recent={},activeBatch='',method=0
+function bulkImport(){
+ modal('表格批量建库','<div id="bulk"><p>每行生成一条样本。第一行用作列名，支持 CSV、TSV 和 XLSX 的首个可见工作表。单次不超过 5 MB、500 行。请先脱敏，原表将完整保存，包括跳过的行。</p>'+
+ '<div class="pair">'+select('数据集大类',types)+'<label>细分模板<select id="bulkVariant"></select></label></div>'+
+ '<div id="bulkTip" class="note"></div>'+btn('下载空白 CSV 模板','downloadHeader()','link')+
+ '<label>选择表格<input id="bulkFile" type="file" accept=".csv,.tsv,.xlsx"></label>'+
+ '<div class="pair">'+field('数据集名称')+field('资料来源')+'</div>'+select('授权范围',['项目内使用','团队共享'])+
+ '<div id="mapFields"></div><div id="bulkResults"></div></div>')
+ const root=$('#bulk'),[kind,variant,scope]=root.querySelectorAll('select'),[name,source]=root.querySelectorAll('input.field'),file=$('#bulkFile')
+ const output=$('#bulkResults'),mapping=$('#mapFields')
+ let meta,revision=0
+ const schema=()=>templates[kind.selectedIndex][variant.selectedIndex]
+ const data=()=>({k:kind.selectedIndex,variant:variant.selectedIndex})
+ const reset=()=>{revision++;output.replaceChildren();$('#error')?.remove()}
+ root.oninput=reset
+ window.downloadHeader=()=>save(schema()[0]+'-模板.csv',csv([schema()[1].split('|')]))
+ function draw(){
+  reset()
+  const [,keys,tip]=schema()
+  $('#bulkTip').textContent=keys.split('|').join(' / ')+'。'+tip
+  if(!meta)return
+  mapping.innerHTML='<p>'+esc(meta.sheet||'文本表格')+' · '+meta.n+' 条记录。请核对每个字段对应的列。</p><div class="pair">'+keys.split('|').map((key,i)=>{
+   const j=meta.head.indexOf(key)
+   return '<label>'+esc(key)+'<select><option value="">选择列</option>'+meta.head.map((h,k)=>'<option value="'+k+'" '+(k===(j<0?i:j)?'selected':'')+'>'+esc(h)+'</option>').join('')+'</select></label>'
+  }).join('')+'</div>'+btn('检查数据','previewRows()','btn primary')
+ }
+ kind.onchange=()=>{variant.innerHTML=opts(templates[kind.selectedIndex].map(t=>t[0]));draw()}
+ variant.onchange=draw;kind.onchange()
+ file.onchange=()=>{
+  reset();meta=null;mapping.replaceChildren()
+  const f=file.files[0]
+  if(!f)return
+  if(!name.value)name.value=f.name.replace(/\.[^.]+$/,'')
+  send('headers',data(),r=>{if(file.files[0]===f){meta=r.preview;draw()}},[f])
+ }
+ window.previewRows=()=>{
+  reset()
+  if(!name.value.trim()||!source.value.trim())return warn('请填写数据集名称与资料来源')
+  const payload={...data(),name:name.value,source:source.value,scope:scope.value,mapping:[...mapping.querySelectorAll('select')].map(x=>x.selectedIndex-1)}
+  const tick=revision,f=file.files[0]
+  send('preview',payload,r=>{
+   if(revision!==tick||!root.isConnected)return
+   const {issues,accepted,cols,digest}=r.preview
+   output.innerHTML='<div class="note">可送审 '+accepted.length+' 条 · 跳过 '+issues.length+' 条。只提交通过检查的样本，审核后才能发布。</div>'+
+   (issues.length?btn('下载问题清单 CSV','issueList()','link')+'<article>'+issues.map(([i,reason])=>'第 '+i+' 行 · '+esc(reason)).join('\n')+'</article>':'')+
+   (accepted.length?'<details open><summary>核对样本</summary><div id="rowPreview"></div></details>'+btn('将 '+accepted.length+' 条送审','submitRows()','btn primary'):'')
+   window.issueList=()=>save('问题清单.csv',csv([['行号（含表头）','跳过原因'],...issues]))
+   if(accepted.length){
+    let pos=0
+    window.browseRow=delta=>{
+     pos=(pos+delta+accepted.length)%accepted.length
+     let [i,a]=accepted[pos]
+     $('#rowPreview').innerHTML='<div class="line">'+btn('上一条','browseRow(-1)','link')+' 第 '+i+' 行 · '+(pos+1)+' / '+accepted.length+btn('下一条','browseRow(1)','link')+'</div>'+articles(Object.fromEntries(cols.map((key,j)=>[key,a[j]])))
+    };browseRow(0)
+    window.submitRows=()=>{if(revision===tick)send('import',{...payload,digest},resp=>{
+      activeBatch=resp.result;switchTo(0,3);q.value=query=activeBatch;render();toast('已提交 '+accepted.length+' 条，请另一位教师审核')
+    },[f])}
+   }
+   output.scrollIntoView({block:'nearest'})
+  },[f])
+ }
+}
+
+let campaigns=[],students=[]
+function workList(){
+ const top='<div class="line">'+(teacher()?btn('发布征集','newCampaign()','btn primary'):'')+btn('自主投稿','begin(2)')+'</div><p>每人每项任务提交一份资料。退回后可修改重交，验收后进入素材库。自主投稿直接保存到素材库。</p>'
+ modal('众包征集',top+campaigns.map(t=>{
+ const count=t.work.filter(w=>w.status==='已入库').length
+ return '<article><b>'+esc(t.name)+'</b><small>'+esc(t.type)+' · '+esc(t.owner)+' · '+t.created+'</small><div class="line">'+(teacher()?'已交 '+t.work.length+' / '+t.students.length+' · 已入库 '+count:(t.work[0]?.status||'未提交'))+btn(t.closed?'已结束 · 查看':'查看任务','campaignView('+t.id+')','push link')+'</div></article>'
+ }).join('')+(!campaigns.length?'<p>暂无征集任务。</p>':''))
+}
+function newCampaign(){
+ if(!students.length)return modal('暂无学生账号','请管理员先在系统设置中添加学生。'+(me.admin?btn('前往系统设置','switchTo(3)','btn primary'):''))
+ modal('发布征集',field('征集名称')+select('材料类型',materials)+field('提交要求与验收标准','',true,true)+
+ '<label class="split"><input type="checkbox" id="pickAll">选择全部学生（'+students.length+'）</label><article id="roster">'+students.map((x,i)=>'<label class="split"><input type="checkbox" value="'+i+'">'+esc(x)+'</label>').join('')+'</article>'+btn('确认发布','launchCampaign()','btn primary'))
+ $('#pickAll').onchange=e=>document.querySelectorAll('#roster input').forEach(x=>x.checked=e.target.checked)
+}
+function launchCampaign(){
+ const payload={name:$('section input').value,type:$('section select').value,instruction:$('section textarea').value,students:[...document.querySelectorAll('#roster input:checked')].map(x=>students[x.value])}
+ if(!payload.students.length)return warn('请至少选择一位学生')
+ send('campaign',payload,showCampaign)
+}
+function showCampaign(r){switchTo(0);campaignView(r.result)}
+function campaignView(id){
+ const t=campaigns.find(x=>x.id===id),can=me.admin||t.owner===who()
+ const missing=t.students.filter(n=>!t.work.some(w=>w.author===n))
+ let html=btn('← 全部征集','workList()','link')+articles({'材料类型':t.type,'提交要求与验收标准':t.instruction})
+ if(teacher())html+='<p>已交 '+t.work.length+' / '+t.students.length+' · 待验收 '+t.work.filter(w=>w.status==='待验收').length+' · 退回 '+t.work.filter(w=>w.status==='退回').length+' · 入库 '+t.work.filter(w=>w.status==='已入库').length+'</p>'+(missing.length?'<details><summary>未提交名单</summary>'+missing.map(esc).join('、')+'</details>':'')
+ html+=t.work.map(w=>'<article>'+esc(w.author)+' · '+w.status+' · '+w.updated+btn(esc(w.name),'viewWork('+id+','+w.id+')','link')+(w.note?'<small>验收意见 · '+esc(w.note)+'</small>':'')+'</article>').join('')
+ if(!teacher()&&!t.closed&&(!t.work.length||t.work[0].status==='退回'))html+=btn(t.work.length?'修改并重交':'提交资料','submitWork('+id+')','btn primary')
+ if(teacher()&&t.work.some(w=>w.sourceId))html+=btn('查看本批素材',"activeBatch='C-"+id+"';switchTo(0);latestOnly()")
+ if(can&&!t.closed)html+=btn('结束征集','closeCampaign('+id+')')
+ modal(t.name+(t.closed?' · 已结束':''),html)
+}
+function closeCampaign(id){if(confirm('结束后未交的学生将不能再提交，确定结束？'))send('endCampaign',{id},showCampaign)}
+function submitWork(id){
+ const t=campaigns.find(x=>x.id===id),w=t.work[0]||{}
+ modal(t.name,articles({'任务要求':t.instruction,...(w.note?{'退回意见':w.note}:{})})+
+ field('资料名称',w.name)+field('资料来源',w.src)+select('授权范围',['项目内使用','团队共享','仅归档'],w.scope)+
+ field('正文或附件说明',w.description,true,true)+'<label>上传一份附件（选填）<input id="submissionFile" type="file"></label>'+
+ (w.file?'<label class="split"><input type="checkbox" id="dropOld">移除原附件 '+esc(w.file.name)+'（选择新文件时自动替换）</label>':'')+
+ '<p>请先脱敏，确认使用授权。每份附件不超过 60 MB。</p>'+btn('提交验收','deliverWork('+id+')','btn primary'))
+}
+function deliverWork(id){
+ const [name,src]=document.querySelectorAll('section input.field'),f=$('#submissionFile').files[0]
+ if(f&&f.size>60*1024**2)return warn('附件不能超过 60 MB')
+ send('contribute',{id,rev:campaigns.find(t=>t.id===id).work[0]?.rev||0,name:name.value,src:src.value,scope:$('section select').value,text:$('section textarea').value,drop:!!$('#dropOld')?.checked},showCampaign,[f])
+}
+function viewWork(id,work){
+ const t=campaigns.find(x=>x.id===id),w=t.work.find(x=>x.id===work)
+ const can=(me.admin||who()===t.owner)&&w.status==='待验收'
+ modal(w.name,btn('← 任务详情','campaignView('+id+')','link')+articles({'验收标准':t.instruction,'来源与授权':w.src+' · '+w.scope,'提交内容':w.description,...(w.file?{'附件解析':w.parseInfo,'提取内容':w.text}:{}),...(w.note?{'意见':w.note}:{})})+
+ (w.file?btn('下载附件',"location.href='/api/file/"+(w.sourceId||w.id)+"'"):'')+
+ (can?field('验收意见（退回时必填）','',false,true)+btn('退回修改','reviewWork(false)')+btn('验收并入库','reviewWork(true)','btn primary'):''))
+ window.reviewWork=ok=>send(ok?'acceptWork':'returnWork',{id,work,rev:w.rev,note:$('section textarea').value},showCampaign)
+}
+
 function intake(){
- $('#intake').innerHTML=quick(uploadIcon,'上传文件','批量拖入教材、表格、音视频等',"selectFiles()")+quick(icon('guide'),'粘贴文本','Ctrl + V 录入，可按空行拆分','begin(1)')+quick(icon('chat'),'众包提交','按征集主题补充素材','begin(2)')
+ $('#intake').innerHTML=quick(uploadIcon,'上传文件','批量拖入教材、表格、音视频等',"selectFiles()")+quick(icon('guide'),'粘贴文本','Ctrl + V 录入，可按空行拆分','begin(1)')+quick(icon('chat'),'众包征集 · '+campaigns.filter(t=>!t.closed).length,teacher()?'发布任务、查看进度、验收':'查看任务、交资料、查反馈','workList()')
 }
 function selectFiles(){let el=$('#picker');el.value='';el.click()}
 function received(files){
  if(!files.length)return
  if(!d.open)begin(0)
- for(const file of files)pending.push({file,name:file.name,type:guess(file.name),text:''})
+ for(const file of files)pending.push({file,name:file.name,type:$('#kind').value||guess(file.name),text:''})
  fileList()
 }
 function guess(name){
@@ -236,20 +641,75 @@ function fileList(){
  $('#total').textContent='已选 '+pending.length+' 份'
  sessionFields()
 }
+
+const plans=[
+ ['教材与专著','书名与作者|版次|章节与页码','按章节收集，保留图号、图注和页码。将扫描页人工转写后与原件逐段比对。'],
+ ['学术论文与研究报告','题名与作者|出版年份|期刊或报告编号|页码或表号','正文、研究结论、附表分开登记。表格保留列名、单位和缺失值说明。'],
+ ['行业政策、标准与专利','发布机构|文号或专利号|生效日期|条款编号','逐条核对版本和适用范围。专利说明书与权利要求分开保存。'],
+ ['国家与地方政策、标准及指导文件','国家或地区|发文机关|文号与日期|学段和学科','按文件版本建批次，保留条文层级。对照原文区分政策要求与实施建议。'],
+ ['课程资源、教学设计与实践案例','课程与课次|教学环节|资源形式|页码或时间段','将教案、课件和课堂录像用同一课次关联。按目标、活动、观察结果整理案例。'],
+ ['师生互动与教研记录','课程或会议代号|发言人代号|轮次或时间段|互动情境','按时间顺序转写。每轮保留提问、回应与追问，去掉姓名、学号和联系方式。',4],
+ ['教育测量与评价','测验编号|题号或量表版本|计分规则|缺失值标记','一行一次作答。区分未答与错误，核对满分和反向计分。连续作答记录可选择知识追踪。',4],
+ ['专家标注与合成数据','样本编号|专家代号或模型版本|量规版本|核验状态','将原文、人工标签与合成内容分开。核查分歧并保留复核依据。',10],
+ ['知识追踪实验','实验场次|测验编号|日期|知识点版本','粘贴同一天的无表头记录，按学习者代号、题号、知识点、HH:mm、正误（1 或 0）排列。保存后在资料详情导出序列。',5],
+ ['脑电实验 EEG','场次|参与者代号|采样率 Hz|通道数|记录起点|事件表文件名','原始信号与事件表同批上传。人工核对采样率、通道顺序和事件起点，另存伪迹标注。本站仅归档信号。',6],
+ ['眼动实验','场次|参与者代号|采样率 Hz|坐标单位|屏幕分辨率|刺激编号','上传注视点表与刺激事件表。统一时间基准，核对坐标范围，保留眨眼和丢失标记。',7],
+ ['情绪记录','场次|参与者代号|量表与版本|测量时点|分值范围','自评和观察分开登记。核对量表范围、反向题和缺测标记，不从表情推断自评。',8],
+ ['面部表情编码','场次|参与者代号|帧率 fps|片段起止|编码规范','仅用模拟样本试填。按片段对齐帧号、时间与人工标签，逐段检查标签冲突。',9],
+ ['知识蒸馏材料','任务编号|教师模型与版本|生成参数|人工核验状态','逐条保存输入、教师模型已有回答和证据。详情中可手工配对导出 JSONL，无需连接模型。',11]
+]
+let planIndex=0, chosenPlan=-1, extraValues={}
+const materialIndex=i=>plans[i][3]??i
+function guidePlan(i){
+ planIndex=i
+ const [label,keys,action]=plans[i],k=materialIndex(i)
+ $('#planBody').innerHTML='<p><b>准备材料</b>'+recipes[k][1]+'</p><p><b>登记字段</b>'+keys.split('|').join('、')+'</p><p><b>处理与核对</b>'+action+'</p><div class="line">'+btn('按此类型上传','startPlan(0)','btn primary')+btn('录入文本','startPlan(1)')+btn('查看示例','manual('+k+')','link')+'</div>'
+}
+function startPlan(m){
+ begin(m);chosenPlan=planIndex
+ $('#kind').value=materials[materialIndex(planIndex)]
+ $('#kind').onchange()
+ if(!m)selectFiles()
+}
+function checkTrace(){
+ const box=$('#traceCheck')
+ if(!box)return
+ const lines=$('#body').value.trim().split(/\r?\n/)
+ const seen=new Map(),bad=[]
+ lines.forEach((row,i)=>{
+ let v=row.split(',').map(x=>x.trim())
+ if(v.length!==5||!v.every(Boolean)||!/^([01]\d|2[0-3]):[0-5]\d$/.test(v[3])||!/^[01]$/.test(v[4]))bad.push(i+1)
+ else{let key=v[0]+'|'+v[3];if(!seen.has(key))seen.set(key,[]);seen.get(key).push(i+1)}
+ })
+ const conflicts=[...seen.values()].filter(a=>a.length>1).flat()
+ box.textContent=!$('#body').value.trim()?'请粘贴作答记录。':'可排序 '+(lines.length-bad.length-conflicts.length)+' 条，格式错误 '+bad.length+' 条，同人同时间冲突 '+conflicts.length+' 条。'+(bad.length?'\n检查第 '+bad.slice(0,10).join('、')+' 行的列数、时间和正误。':'')+(conflicts.length?'\n冲突行号 '+conflicts.slice(0,10).join('、'):'')+'\n原文可完整保存，序列导出会跳过错误和冲突行。'
+}
 function sessionFields(){
  contextHelp()
- let exp=t=>materials.slice(6,10).includes(t)
- $('#session').hidden=!(method?exp($('#kind').value):pending.some(x=>exp(x.type)))
+ let types=method?[$('#kind').value]:[...new Set(pending.length?pending.map(x=>x.type):[$('#kind').value])]
+ const k=materials.indexOf(types[0]),box=$('#session')
+ let i=types.length>1?-1:chosenPlan>=0&&materialIndex(chosenPlan)===k?chosenPlan:plans.findIndex((_,j)=>materialIndex(j)===k)
+ box.hidden=k<0&&types.length<2
+ const plan=plans[i]||['混合材料','批次说明|场次或课次','不同来源、参与者或授权范围请分批提交。']
+ box.innerHTML='<b>'+plan[0]+'</b><small>'+plan[2]+'</small><div class="entryGrid">'+plan[1].split('|').map(key=>field(key,extraValues[i+key]||'',false)).join('')+'</div><small>以上字段选填，同批共用。请只使用脱敏代号。</small>'
+ box.dataset.plan=i
+ box.querySelectorAll('input').forEach((el,j)=>{el.maxLength=80;el.oninput=()=>extraValues[i+plan[1].split('|')[j]]=el.value})
+ if(k===5&&method){box.insertAdjacentHTML('beforeend',btn('检查作答记录','checkTrace()','link')+'<small id="traceCheck"></small>');checkTrace()}
+}
+function detailsText(){
+ const box=$('#session'),plan=plans[+box.dataset.plan]
+ if(box.hidden)return ''
+ return [plan?.[0]||'混合材料',...Array.from(box.querySelectorAll('input')).filter(x=>x.value.trim()).map(x=>x.parentNode.textContent+'：'+x.value.trim())].join(' · ')
 }
 function reuseSource(){$('#from').value=recent[persona]}
 function begin(m){
- pending=[];method=m
+ pending=[];method=m;chosenPlan=-1;extraValues={}
  let type=m===2?materials[4]:''
  let block=m? (m===2?select('征集主题',['课堂追问案例','教学反馈示例','数字化教学实践']):'')+'<label>资料内容<textarea id="body" rows="5" required placeholder="直接粘贴原文"></textarea></label><label class="split"><input type="checkbox" id="split"> 按空行分为多条资料</label><label id="namer">标题（留空取首行）<input class="field" id="name"></label>':'<div class="line"><b id="total"></b>'+btn('＋ 继续添加','selectFiles()','push link')+'</div>'
- modal(['批量上传','粘贴文本','众包提交'][m],'<form id="intakeForm"><small>' + ['每个文件生成一份资料。仅自动读取不超过 500 KB 的 TXT、MD、CSV、TSV，其他文件保留原件供手工整理。','粘贴一段或多段原文。勾选拆分后，每段以首行命名。普通换行不会拆分。','选择征集主题，说明教学情境、具体做法和观察结果。请先将师生姓名替换为代号。'][m] + '</small>'+block+'<label>'+(m?'材料类型':'统一设置类型（可逐份调整）')+'<select id="kind" '+(m?'required':'')+'><option value="">'+(m?'请选择':'按文件名建议，请核对')+'</option>'+opts(materials,type)+'</select></label><div id="queue"></div><div id="hint"></div><div class="pair"><label>资料来源<input class="field" required list="suggest" id="from" placeholder="如课程组或教材名称" value=""></label><datalist id="suggest">'+opts([...new Set(sources.map(x=>x.src))])+'</datalist>'+select('授权范围',['项目内使用','团队共享','仅归档'])+'</div>'+(recent[persona]?btn('沿用上次来源 · '+esc(recent[persona]),'reuseSource()','link'):'')+'<div id="session" hidden>'+field('实验场次 / 参与者代号（选填）','',false)+'</div><details><summary>授权范围和保存方式怎么选？</summary>项目内使用仅供本组，团队共享需取得相应许可，仅归档不可建库。保存到素材库后可继续补充资料；保存并建库会将本批资料带入模板选择页。两者都不会直接发布。</details><small>每批最多 100 份，总计小于 64 MB。请勿填写真实身份或上传敏感资料。</small><div class="line"><button class="btn primary" id="submit">保存到素材库</button>'+(teacher()?'<button class="btn" value="build">保存并建库</button>':'')+'</div></form>')
+ modal(['批量上传','粘贴文本','众包提交'][m],'<form id="intakeForm"><small>' + ['每个文件生成一份资料。自动提取 TXT、MD、CSV、TSV、文字型 PDF、DOCX 和 XLSX 可见工作表的文本。单件提取上限 10 MB、50 万字符，PDF 最多 200 页。扫描件、音视频及信号文件请另附转写稿。','粘贴一段或多段原文。勾选拆分后，每段以首行命名。普通换行不会拆分。','选择征集主题，说明教学情境、具体做法和观察结果。请先将师生姓名替换为代号。'][m] + '</small>'+block+'<label>'+(m?'材料类型':'统一设置类型（可逐份调整）')+'<select id="kind" '+(m?'required':'')+'><option value="">'+(m?'请选择':'按文件名建议，请核对')+'</option>'+opts(materials,type)+'</select></label><div id="queue"></div><div id="hint"></div><div class="pair"><label>资料来源<input class="field" required list="suggest" id="from" placeholder="如课程组或教材名称" value=""></label><datalist id="suggest">'+opts([...new Set(sources.map(x=>x.src))])+'</datalist>'+select('授权范围',['项目内使用','团队共享','仅归档'])+'</div>'+(recent[persona]?btn('沿用上次来源 · '+esc(recent[persona]),'reuseSource()','link'):'')+'<div id="session" hidden>'+field('实验场次 / 参与者代号（选填）','',false)+'</div><details><summary>授权范围和保存方式怎么选？</summary>项目内使用仅供本组，团队共享需取得相应许可，仅归档不可建库。保存到素材库后可继续补充资料；保存并建库会将本批资料带入模板选择页。两者都不会直接发布。</details><small>每批最多 100 份，总计小于 64 MB。请勿填写真实身份或上传敏感资料。</small><div class="line"><button class="btn primary" id="submit">保存到素材库</button>'+(teacher()?'<button class="btn" value="build">保存并建库</button>':'')+'</div></form>')
  if(m){
  $('#body').focus()
- $('#body').oninput=$('#split').onchange=()=>{$('#namer').hidden=$('#split').checked;$('#submit').textContent='保存到素材库（'+segments().length+'）'}
+ $('#body').oninput=$('#split').onchange=()=>{checkTrace();$('#namer').hidden=$('#split').checked;$('#submit').textContent='保存到素材库（'+segments().length+'）'}
  }
  $('#kind').onchange=()=>{if(!m){pending.forEach(x=>x.type=$('#kind').value||guess(x.name));fileList()}sessionFields()}
  $('#intakeForm').onsubmit=commit;sessionFields()
@@ -257,7 +717,8 @@ function begin(m){
 function segments(){let t=$('#body').value.trim();return !t?[]:$('#split').checked?t.split(/\r?\n\s*\r?\n/).map(s=>s.trim()).filter(Boolean):[t]}
 async function commit(e){
  e.preventDefault()
- let target=e.currentTarget,build=e.submitter?.value==='build',src=$('#from').value.trim(),scope=$('.pair select').value,session=$('#session').hidden?'':$('#session input').value.trim()
+ let target=e.currentTarget,build=e.submitter?.value==='build',src=$('#from').value.trim(),scope=$('.pair select').value,session=detailsText()
+ if(session.length>200)return warn('登记信息合计超过 200 字，请精简或分批保存')
  if(!src)return warn('请填写资料来源')
  if(build&&scope==='仅归档')return warn('仅归档的资料不能建库，请选择保存到素材库。')
  const items=method?segments().map(text=>({text,name:(!$('#split').checked&&$('#name').value.trim())||text.split('\n')[0].slice(0,42),type:$('#kind').value})):pending.slice()
@@ -265,7 +726,6 @@ async function commit(e){
  const mode=['批量上传','粘贴文本','众包提交'][method]+(method===2?' · '+$('form select').value:'')
 
  target.querySelectorAll('button').forEach(b=>b.disabled=true)
- for(let item of items)if(item.file&&item.file.size<=500000&&/\.(txt|md|csv|tsv)$/i.test(item.name))item.text=await item.file.text().catch(()=>'')
  if(!d.open||!target.isConnected)return
  await send('add',{items:items.map(({name,text,type})=>({name,text,type})),src,scope,session,mode},r=>{
  recent[persona]=src;activeBatch=r.result;switchTo(0)
@@ -277,7 +737,7 @@ async function commit(e){
 
 
 
-function latestOnly(){q.value=query=activeBatch;filters={};$('#filters select').value='';pick.clear();render()}
+function latestOnly(){q.value=query=activeBatch;filters={};if($('#filters select'))$('#filters select').value='';pick.clear();render()}
 function startOne(i){pick=new Set([visible[i]]);render();batch()}
 document.addEventListener('dragover',e=>{if(page===0&&!stage&&!d.open&&e.dataTransfer.types.includes('Files')){e.preventDefault();$('#intake').classList.add('over')}})
 document.addEventListener('dragleave',e=>{if(!e.relatedTarget)$('#intake').classList.remove('over')})
@@ -290,34 +750,43 @@ function inspect(i){
  if(stage===5)return preview(sets.indexOf(x.set))
  if(stage===3||stage===4){if(teacher()){pick=new Set([x]);render();return batch()}return modal(x.name,summary(x))}
  if(stage){if(persona===2&&stage===1&&x.editor!==who())return modal(x.name,summary(x));return editSample(x)}
- modal(x.name,articles({'材料类型':x.type,'来源与许可':x.src+' · '+x.scope,'批次 / 编号':x.batch+' / '+x.id,'场次信息':x.session||'—','原始材料':x.text||x.file?.name,...(x.draft?{'整理稿':x.draft}:{}),'修改记录':x.changes.join(' → ')})+'<div class="line">'+(teacher()&&x.scope!=='仅归档'&&[materials[5],materials[11]].includes(x.type)?btn(x.type===materials[5]?'知识追踪导出':'知识蒸馏导出','research('+i+')'):'')+(x.file?btn('下载原件','original('+i+')'):'')+(teacher()||x.author===who()?btn('编辑信息','editSource('+i+')')+btn('删除','removeSource('+i+')'):'')+(teacher()?btn('用于建库','pick=new Set([visible['+i+']]);batch()','btn primary'):'')+'</div>')
+ modal(x.name,articles({'材料类型':x.type,'来源与许可':x.src+' · '+x.scope,'批次 / 编号':x.batch+' / '+x.id,'采集信息':x.session||'—',...(x.description?{'投稿说明':x.description}:{}),'解析状态':x.parseInfo||'已录入','原始材料':x.text||x.file?.name,...(x.draft?{'整理稿':x.draft}:{}),'修改记录':x.changes.join(' → ')})+'<div class="line">'+(teacher()&&x.scope!=='仅归档'&&[materials[5],materials[11]].includes(x.type)?btn(x.type===materials[5]?'知识追踪导出':'知识蒸馏导出','research('+i+')'):'')+(x.file?btn('下载原件','original('+i+')'):'')+(!x.campaign&&(teacher()||x.author===who())?btn('编辑信息','editSource('+i+')')+btn('删除','removeSource('+i+')'):'')+(teacher()?btn('用于建库','pick=new Set([visible['+i+']]);batch()','btn primary'):'')+'</div>')
 }
 function original(i){location.href='/api/file/'+visible[i].id}
 function editSource(i){let x=visible[i];form('编辑资料信息',field('名称',x.name)+field('来源',x.src),'保存',([name,src])=>send('edit',{name,src,refs:refs([x])},()=>switchTo(0)))}
 function removeSource(i){if(confirm('确定删除这份资料和原件？'))send('remove',{refs:refs([visible[i]])},()=>switchTo(0))}
 
 
-function summary(x){return '<article><b>'+esc(x.src.name)+'</b> · '+esc(x.position)+'<small>'+esc(x.src.src)+' · '+esc(x.src.scope)+' · '+esc(x.editor)+'</small>'+fields[x.k].map((key,i)=>'<div>'+key+'　'+esc(x.values[i]||'待补充')+'</div>').join('')+'</article>'}
+let templates
+const spec=x=>templates[x.k][x.variant||0],columns=x=>spec(x)[1].split('|')
+function summary(x){return '<article><b>'+esc(x.src.name)+'</b> · '+esc(x.position)+'<small>'+esc(x.src.src)+' · '+esc(x.src.scope)+' · '+esc(x.editor)+'</small>'+columns(x).map((key,i)=>'<div>'+key+'　'+esc(x.values[i]||'待补充')+'</div>').join('')+'</article>'}
 function batch(){
  let a=[...pick],x=a[0];if(!x||!teacher())return
  if(!stage){
  if(a.some(r=>r.scope==='仅归档'))return modal('无法建库','请取消选择仅获归档许可的材料。')
- form('用于建库','<p>已选 '+a.length+' 份资料，保留原件并创建样本副本。</p>'+field('数据集名称',x.name)+select('构建模板',types)+select('处理方式',['整理样本','加入学生标注队列'])+'<div id="schema"></div>','创建样本',([name,t,m])=>{
+ form('用于建库','<p>已选 '+a.length+' 份资料，保留原件并创建样本副本。</p>'+field('数据集名称',x.name)+select('数据集大类',types)+'<label>细分模板<select id="variant"></select></label>'+select('处理方式',['整理样本','加入学生标注队列'])+'<div id="schema"></div>','创建样本',([name,t,sub,m])=>{
  let k=types.indexOf(t),status=m==='整理样本'?1:2
- send('build',{refs:refs(a),name,k,status},()=>{switchTo(0,status);if(status===1)editSample(visible[0]);else toast('已加入学生标注队列')})})
+ send('build',{refs:refs(a),name,k,status,variant:templates[k].findIndex(x=>x[0]===sub)},()=>{switchTo(0,status);if(status===1)editSample(visible[0]);else toast('已加入学生标注队列')})})
 
- let sel=$('form select');sel.onchange=()=>$('#schema').innerHTML='样本字段 · '+fields[sel.selectedIndex].join(' / ')+'<div class="note">'+tips[sel.selectedIndex]+'</div><small>每份资料创建一条样本。整理样本进入待修正，分派后进入待标注。已有整理稿优先用于预训练正文。</small>';sel.onchange();return
+ const sel=$('form select'),sub=$('#variant')
+ sub.onchange=()=>{
+ const [label,keys,tip]=templates[sel.selectedIndex][sub.selectedIndex]
+ $('#schema').innerHTML='<div class="note"><b>'+keys.split('|').join(' · ')+'</b><br>'+tip+'</div><small>每份资料生成一条样本。整理后提交给其他教师审核。同一数据集的版本沿用同一模板。</small>'
+ }
+ sel.onchange=()=>{sub.innerHTML=opts(templates[sel.selectedIndex].map(t=>t[0]));sub.onchange()}
+ sel.onchange();return
  }
  if(stage===3){
  let own=a.some(s=>s.editor===who())
  modal('审核样本','<div class="note">核对来源、原文位置和内容是否一致，再检查字段和许可。下方操作对所选的 '+a.length+' 条样本同时生效。</div>'+a.map(x=>summary(x)+'<details><summary>对照原始材料</summary>'+esc(x.src.text||x.src.name)+'</details>').join('')+(own?'<p>提交人不能自审。请另一位教师登录审核。</p>':field('退回意见（退回时填写）','',false)+'<div class="line">'+btn('退回修正','judge(false)')+btn('确认通过','judge(true)','btn primary')+'</div>'));return
  }
  if(a.some(s=>s.name!==x.name||s.k!==x.k))return modal('请分别发布','一次请选择同一名称和分类的样本。')
- let prior=sets.find(s=>s.name===x.name&&s.k===x.k),version='v'+(prior?parseInt(prior.v.slice(1))+1:1)+'.0'
+ let prior=showingExamples?null:sets.find(s=>s.name===x.name&&s.k===x.k),version='v'+(prior?parseInt(prior.v.slice(1))+1:1)+'.0'
+ if(prior)return revision(sets.indexOf(prior),a)
  modal('发布数据集',articles({'名称':x.name,'分类':types[x.k],'版本':version,'本版清单':a.length+' 条已确认样本，仅包含当前选择。旧版本保留。'})+a.map(summary).join('')+btn('发布到数据集库','publish(\''+version+'\')','btn primary'))
 }
 function editSample(x){
- form(x.name,'<p>'+esc(x.note||'整理样本')+'</p>'+articles({'原始内容':x.src.text||x.src.name})+'<div class="note">'+tips[x.k]+'<br>位置示例：第 42 页第 2 段、原表第 8 行或视频 02:15–02:50。</div>'+field('原文位置 / 行号',x.position)+fields[x.k].map((k,i)=>field(k,x.values[i]||'',true,true)).join('')+btn('暂存','draft()'),'提交审核',v=>storeSample(v,true))
+ form(x.name,'<p>'+esc(x.note||'整理样本')+'</p>'+articles({'参考内容':x.src.draft||x.src.text||x.src.name})+'<div class="note">'+spec(x)[2]+'<br>位置示例：第 42 页第 2 段、原表第 8 行或视频 02:15–02:50。</div>'+field('原文位置 / 行号',x.position)+columns(x).map((k,i)=>field(k,x.values[i]||'',true,true)).join('')+btn('暂存','draft()'),'提交审核',v=>storeSample(v,true))
  function storeSample(v,submit){send(submit?'submit':'save',{refs:refs([x]),position:v.shift(),values:v},()=>switchTo(0,submit?3:x.status))}
  window.draft=()=>storeSample([...$('form').querySelectorAll('input,textarea')].map(el=>el.value),false)
 }
@@ -331,16 +800,27 @@ function publish(version){send('publish',{refs:refs(pick),version},()=>{switchTo
 const full=s=>s.name+' '+s.v
 function preview(i){
  let s=sets[i],versions=sets.map((t,j)=>t.k===s.k&&t.name===s.name?btn(t.v,'preview('+j+')',j===i?'btn primary':'btn'):'').join('')
- modal((showingExamples?'示例 · ':'')+s.name,'<div class="line">'+versions+'</div><p>'+types[s.k]+' · '+fmt(s.n)+' 条样本 · '+esc(s.src)+'</p><b>样本预览</b>'+articles(s.sample)+'<small>本次可导出 '+(s.rows?.length||1)+' 条样本，不含原件。</small><div class="line">'+btn('下载 JSONL','datasetFile('+i+',true)','btn primary')+btn('下载 CSV','datasetFile('+i+',false)')+(teacher()&&!showingExamples?btn('关联已有评测','register('+i+')'):'')+'</div>'+reports.filter(r=>r[1]===full(s)).map(r=>'<article>'+btn(esc(r[0]+' · '+r[3]+' · '+r[2]),'comparison('+reports.indexOf(r)+')','link')+'</article>').join(''))
+ modal((showingExamples?'示例 · ':'')+s.name,'<div class="line">'+versions+'</div><p>'+types[s.k]+' · '+spec(s)[0]+' · '+fmt(s.n)+' 条样本 · '+esc(s.src)+'</p><b>样本预览</b>'+articles(s.sample)+versionPanel(i)+'<small>本次可导出 '+(s.rows?.length||1)+' 条样本，不含原件。</small><div class="line">'+btn('下载 JSONL','datasetFile('+i+',true)','btn primary')+btn('下载 CSV','datasetFile('+i+',false)')+(!showingExamples&&canTrain(s)?btn('训练格式 JSONL','trainingFile('+i+')'):'')+(teacher()&&!showingExamples?btn('关联已有评测','register('+i+')'):'')+'</div>'+reports.filter(r=>r[1]===full(s)).map(r=>'<article>'+btn(esc(r[0]+' · '+r[3]+' · '+r[2]),'comparison('+reports.indexOf(r)+')','link')+'</article>').join(''))
 }
 function csv(rows){return '\ufeff'+rows.map(a=>a.map(v=>'"'+(/^[=+@-]/.test(v)?"'":"")+String(v).replaceAll('"','""')+'"').join(',')).join('\r\n')}
+const canTrain=s=>s.k===0&&!(s.variant||0)||s.k===2&&!s.variant||s.k===3&&s.variant!==3
+function trainingFile(i){
+ const s=sets[i],keys=columns(s)
+ const records=s.rows.map(r=>{
+ if(s.k===0)return {text:r.正文}
+ if(s.k===2)return {prompt:r.任务,chosen:r.优选回答,rejected:r.备选回答}
+ if(s.variant===2)return {messages:r.对话记录.split(/\r?\n/).filter(t=>t.trim()).map((t,j)=>({role:j%2?'assistant':'user',content:t.trim().slice(3).trim()}))}
+ return {messages:[{role:'user',content:r[keys[0]]},{role:'assistant',content:r[keys[1]]}]}
+ })
+ save(full(s)+'-train.jsonl',records.map(r=>JSON.stringify(r)).join('\n'))
+}
 function datasetFile(i,json){let s=sets[i],a=s.rows||[s.sample];save(full(s)+(json?'.jsonl':'.csv'),json?a.map(r=>JSON.stringify(r)).join('\n'):csv([Object.keys(a[0]),...a.map(Object.values)]))}
 $('#export').onclick=()=>save('数据集清单.csv',csv([headers,...shown]))
 function register(i=0){if(showingExamples||!sets.length)return toast('请先发布数据集版本')
  form('关联已有评测',field('评测任务')+select('数据集版本',sets.map(full),full(sets[i]))+field('评价维度','教师 · 准确性')+field('模型及版本')+field('得分（五分制）')+field('有效样本数')+field('报告出处')+field('测试范围 / 清单')+field('评分方法','五分量表均分')+field('评测年份',new Date().getFullYear())+field('任务简介','',false,true),'保存结果',a=>{
  if(!(Number(a[4])>=0&&Number(a[4])<=5&&/^[1-9]\d*$/.test(a[5])))return warn('请输入 0 至 5 的得分及正整数样本数')
  if(!/^[12][0-9]{3}$/.test(a[9]))return warn('请填写四位年份')
- send('report',{a},()=>{switchTo(2);comparison(0)})})
+ send('report',{a},()=>{taskTab(false);comparison(0)})})
 }
 function comparison(i){
  let a=reports[i],rows=reports.filter(r=>[0,1,2,5,7,8,9].every(k=>String(r[k])===String(a[k]))).sort((x,y)=>parseFloat(y[4])-parseFloat(x[4]))
@@ -364,11 +844,11 @@ const recipes=[
 ['模型输出与蒸馏材料','已有输入、模型回答、证据或软标签','记录样本编号、模型版本与输出出处。','保存后点「查看 → 知识蒸馏导出」，核对输入、输出和证据。只有文字回答时保留原文，不补造概率。','教学反馈评测 · 模型 A v1','请补充一条课堂观察记录，说明它如何支持你的结论。']
 ]
 const instructions=[
-['先选一种收集方式','文件可批量上传，文本可按空行拆分，众包资料先选征集主题。来源或授权不同的资料请分批提交。','核对材料类型、资料来源和授权范围。保存后会生成批次号，点「最近一批」即可找回。','勾选一份或多份资料，点「检查与整理」核对空格、重复项和许可。教师可将整理稿用于建库，原件保持不变。'],
+['先选一种收集方式','文件可批量上传，文本可按空行拆分，众包征集可分派给指定学生，提交后由发起人验收。来源或授权不同的资料请分批提交。','核对材料类型、资料来源和授权范围。保存后会生成批次号，点「最近一批」即可找回。','勾选一份或多份资料，点「检查与整理」核对空格、重复项和许可。教师可将整理稿用于建库，原件保持不变。'],
 ['按退回意见修正','打开对应样本，先看退回原因和原始材料。','补齐原文页码、行号或视频时间，再根据模板修订内容。','暂存可保留本次修改。提交审核后，由另一位教师复核。'],
 ['只标注需要判断的样本','先阅读上下文，对照原始材料定位到具体页码或行号。','按字段填写依据和结果。不确定时先暂存，向教师核实，不要猜测。','确认每个必填字段后提交。标注写入样本副本，原件不变。'],
 ['对照来源逐条审核','核对原文位置、作者许可、内容完整性与标签。提交人不能审核自己的样本。','需要修改时填写具体原因并退回，例如“请补充第 3 行教师追问的原句”。','选中多条时，审核结果作用于整批。请分开处理通过项和退回项。'],
-['确认清单再发布','仅选择同一分类、同一数据集的已审核样本。','预览版本号、来源和样本数量。新版本只收录当前所选内容，不会自动合并旧版。','点击「发布到数据集库」，即可从成品卡片预览、下载或关联已有评测。'],
+['确认清单再发布','仅选择同一分类、同一数据集的已审核样本。','预览版本号、来源和样本数量。更新版本默认保留旧样本，可逐条移出或追加已审核内容。','点击「发布到数据集库」，即可从成品卡片预览、下载或关联已有评测。'],
 ['回查已发布成果','点击「查看版本」核对样本字段、来源编号和审核人。','普通表格选 CSV，结构化样本选 JSONL。下载包含此版本的全部样本。','如需改版，从素材库重新选用原始资料，发布时沿用数据集名称和分类。']]
 const tips=[
 '保留有完整语义的正文，去掉页眉和重复页脚。段落中的数值、单位、公式须与原文一致。',
@@ -379,6 +859,10 @@ const tips=[
 function showSteps(){
  let [title,...steps]=instructions[stage]
  $('#steps').innerHTML='<div class="line"><b>'+title+'</b>'+btn('12 类材料收集说明','manual()','push link')+'</div><div class="steps">'+steps.map((s,i)=>'<div><em>'+(i+1)+'</em>'+s+'</div>').join('')+'</div>'
+ if(!stage){
+ $('#steps').insertAdjacentHTML('beforeend','<div id="collectGuide"><div class="line"><b>按数据来源收集</b><select aria-label="数据来源分类" onchange="guidePlan(this.selectedIndex)">'+opts(plans.map(x=>x[0]),plans[planIndex][0])+'</select></div><div id="planBody"></div></div>')
+ guidePlan(planIndex)
+ }
 }
 function recipe(i){let r=recipes[i];return articles({'准备材料':r[1],'登记信息':r[2],'处理与核对':r[3],'来源示例':r[4],'示例记录':r[5]})}
 function manual(i=4){
@@ -395,20 +879,33 @@ function contextHelp(){
  $('#hint').innerHTML=ids.length?ids.map(i=>'<details '+(ids.length===1?'open':'')+'><summary>'+materials[i]+' · 填写要求</summary><p>'+recipes[i][2]+'</p><p>'+recipes[i][3]+'</p>'+(method===1?btn('填入示例','fillExample('+i+')','link'):'')+'</details>').join(''):'<small>请选择材料类型，查看需要填写的信息和处理示例。</small>'
 }
 const cleaned=x=>x.text.replace(/\r\n?/g,'\n').split('\n').map(line=>line.trim().replace(/ {2,}/g,' ')).join('\n').trim()
+function maskDraft(){
+ const box=$('#checks')
+ let count=0
+ for(const input of box.querySelectorAll('input:checked')){
+  const area=box.querySelector('#draft'+input.value)
+  area.value=area.value.replace(/\b\d{17}[\dXx]\b|(?<!\d)1[3-9]\d{9}(?!\d)|[\w.+-]+@[\w.-]+\.[a-zA-Z]{2,}/g,match=>{
+   count++;return match.includes('@')?'[邮箱]':match.length===11?'[手机]':'[证件号]'
+  })
+ }
+ $('#maskResult').textContent='已替换 '+count+' 处，请核对姓名、学号、地址和漏检内容。'
+}
 function organize(){
  let list=[...pick],seen=new Set()
  let blocks=list.map((x,i)=>{
- let value=cleaned(x),same=value&&sources.some(y=>y!==x&&cleaned(y)===value),repeat=value&&seen.has(value),limited=x.scope==='仅归档',blank=!value
+ let value=cleaned(x),same=value&&sources.some(y=>y!==x&&cleaned(y)===value),repeat=value&&seen.has(value),limited=x.scope==='仅归档',blank=!value&&!x.draft
  if(value)seen.add(value)
  let label=limited?'仅归档，不可建库':blank?'待人工转写':repeat?'本批内容重复，默认排除':same?'素材库存在相同正文，请核对':value!==x.text?'已整理空格':'正文格式未变'
- return '<article><label class="split"><input type="checkbox" value="'+i+'" '+(limited||blank?'disabled':same?'':'checked')+'><b>'+esc(x.name)+'</b></label><small>'+esc(x.src)+' · '+label+'</small>'+(blank?'<p>未读取到可整理的正文。请对照原件后，在「用于建库」中手工填写样本。</p>':'<div class="compare"><div>原始内容<pre>'+esc(x.text)+'</pre></div><div>整理后<pre>'+esc(value)+'</pre></div></div>')+'</article>'
+ return '<article><label class="split"><input type="checkbox" value="'+i+'" '+(limited?'disabled':same||blank?'':'checked')+'><b>'+esc(x.name)+'</b></label><small>'+esc(x.src)+' · '+label+'</small>' +'<div class="compare"><div>原始内容<pre>'+esc(x.text||'未获取正文，请对照原件手动转写。')+'</pre></div><div>整理稿（可编辑）<textarea rows="6" id="draft'+i+'" '+(limited?'disabled':'')+'>'+esc(x.draft??value)+'</textarea></div></div></article>'
  })
- modal('检查与整理','<div id="checks"><p>逐行清除首尾空白，合并连续半角空格。按整理后的全文检查重复，疑似重复的记录需手动勾选。表格、代码等格式敏感内容请仔细核对。</p>'+blocks.join('')+'<small id="picked"></small><div class="line">'+btn('保存整理稿','applyClean(false)')+(teacher()?btn('确认并建库','applyClean(true)','btn primary'):'')+'</div></div>')
+ modal('检查与整理','<div id="checks"><p>新稿自动合并多余空格，已有稿保留上次修改。全文相同的资料默认不勾选。可手工转写或修订右侧内容，再勾选保存。脱敏仅替换整理稿中的手机号、邮箱和 18 位证件号，原件不变。</p>'+btn('脱敏已勾选的整理稿','maskDraft()','link')+'<small id="maskResult"></small><p></p>'+blocks.join('')+'<small id="picked"></small><div class="line">'+btn('保存整理稿','applyClean(false)')+(teacher()?btn('确认并建库','applyClean(true)','btn primary'):'')+'</div></div>')
  let box=$('#checks'),chosen=()=>[...box.querySelectorAll('input:checked')].map(el=>list[+el.value])
  box.onchange=()=>{$('#picked').textContent='共 '+list.length+' 份，已选 '+chosen().length+' 份。未选资料仍保留在素材库。';box.querySelectorAll('button').forEach(b=>b.disabled=!chosen().length)}
  box.onchange()
  window.applyClean=build=>{let rows=chosen();if(!rows.length)return
- let ids=rows.map(x=>x.id);send('clean',{refs:refs(rows)},()=>{switchTo(0);if(build){pick=new Set(sources.filter(x=>ids.includes(x.id)));render();batch()}else toast('整理稿已保存，原件未变')})}
+ const drafts=Object.fromEntries(rows.map(x=>[x.id,box.querySelector('#draft'+list.indexOf(x)).value.trim()]))
+ if(Object.values(drafts).some(v=>!v))return warn('请补齐已选资料的整理稿或取消勾选')
+ let ids=rows.map(x=>x.id);send('clean',{refs:refs(rows),drafts},()=>{switchTo(0);if(build){pick=new Set(sources.filter(x=>ids.includes(x.id)));render();batch()}else toast('整理稿已保存，原件未变')})}
 }
 
 
@@ -425,14 +922,72 @@ function organize(){
 
 const unique=a=>[...new Set(a)],benchYears=()=>unique(reports.map(r=>r[9])).sort().reverse()
 let year='',limit=6,groups=[]
+
+let tasksData=[],taskMode=false
+function taskTab(on){taskMode=on;switchTo(2)}
+const versionLabel=s=>full(s)+' · '+types[s.k]
+function createTask(){
+ if(showingExamples)return modal('创建评测任务','请先在数据收集中发布一个真实版本。演示卡片只供浏览。'+btn('前往数据收集','switchTo(0)','btn primary'))
+ form('创建师生机评测',field('任务名称')+select('已发布的数据集版本',sets.map(versionLabel))+
+ '<div id="targetRow"></div><article id="targetText"></article>'+
+ field('被评模型与版本')+field('待评回答（粘贴已有模型输出）','',true,true)+
+ field('人工评价维度（用逗号分隔，最多 6 项）','准确性，易懂性，教学启发性')+
+ field('评分说明','0 分表示完全不符合，3 分表示基本符合，5 分表示完全符合。',true,true)+
+ '<small>一项任务评价一条样本。创建后本组成员可见。机器会自动计算与所选参考字段的字符重合度。</small>',
+ '发布评测任务',v=>{
+ const [ds,row,col]=document.querySelectorAll('dialog select')
+ send('task',{name:v[0],dataset:sets[ds.selectedIndex].id,row:row.selectedIndex,column:col.value,model:v[4],answer:v[5],dims:v[6].split(/[,，]/).map(x=>x.trim()).filter(Boolean),rubric:v[7]},r=>{taskTab(true);viewTask(r.result)})
+ })
+ const ds=$('dialog select')
+ ds.onchange=()=>{
+ const s=sets[ds.selectedIndex],keys=columns(s)
+ $('#targetRow').innerHTML=select('样本',s.rows.map((x,i)=>'第 '+(i+1)+' 条 · '+String(x[keys[0]]).slice(0,30)))+select('机器比对的参考字段',keys,keys.find(k=>/标准答案|示范回答|优选回答|结论|教师模型输出|知识片段/.test(k))||keys.at(-1))
+ const [row,col]=document.querySelectorAll('#targetRow select')
+ row.onchange=col.onchange=()=>$('#targetText').textContent=s.rows[row.selectedIndex][col.value]
+ row.onchange()
+ };ds.onchange()
+}
+function taskContext(t){
+ const s=sets.find(x=>x.id===t.dataset),row=s.rows[t.row]
+ return '<p>'+esc(full(s))+' · 第 '+(t.row+1)+' 条 · '+esc(t.model)+'</p>'+articles(Object.fromEntries(columns(s).map(k=>[k,row[k]])))+articles({'待评回答':t.answer,'评分说明':t.rubric})
+}
+function rateTask(id){
+ const t=tasksData.find(x=>x.id===id)
+ form('提交'+(teacher()?'教师':'学生')+'评价',taskContext(t)+t.dims.map((dim,i)=>select(esc(dim),['请选择',...'012345'],String(t.mine?.scores[i]))).join('')+field('评价意见（教师可见，选填）',t.mine?.note||'',false,true),'保存我的评分',v=>{
+ const note=v.pop()
+ if(v.includes('请选择'))return warn('请完成每个维度的评分')
+ send('rate',{id,scores:v.map(Number),note},()=>{taskTab(true);viewTask(id)})
+ })
+}
+function finishTask(id){
+ if(confirm('结束后所有成员均不能再修改评分。确定结束？'))send('finish',{id},()=>{taskTab(true);viewTask(id)})
+}
+function viewTask(id){
+ const t=tasksData.find(x=>x.id===id),groups=Object.entries(t.groups)
+ const body=groups.map(([role,g])=>'<article><b>'+role+'评价 · '+g.n+' 人</b>'+(g.n?t.dims.map((dim,i)=>'<div class="score"><span>'+esc(dim)+'</span><div><i style="width:'+g.means[i]*20+'%"></i></div><b>'+g.means[i]+' / 5</b></div>').join(''):'<small>尚未收到评分</small>')+'</article>').join('')
+ modal(t.name,'<div class="report">'+(t.closed?'<b>已结束</b>':btn(t.mine?'修改我的评分':'参与评分','rateTask('+id+')','btn primary'))+taskContext(t)+body+
+ '<article><b>机器比对 · '+t.machine+' / 5</b><p>'+esc(t.column)+' · '+(t.exact?'规范化后一致':'规范化后有差异')+'</p><small>去空白、忽略大小写后按字符出现次数计算 F1 × 5。该指标只反映文字重合，不判断语义或教学质量，不与人工分数合并。</small></article>'+
+ (t.feedback||[]).map(f=>'<article>'+f.role+'意见 · '+esc(f.text)+'</article>').join('')+
+ (!t.closed&&(me.admin||me.name===t.owner)?btn('结束评测','finishTask('+id+')'):'')+'</div>')
+}
+function taskCards(){
+ const list=tasksData.filter(t=>matches([t.name,t.model,...t.dims,full(sets.find(s=>s.id===t.dataset))]))
+ $('#years').innerHTML='<span>共 '+list.length+' 项任务</span>'
+ $('#bench').innerHTML=list.map(t=>{
+ const s=sets.find(s=>s.id===t.dataset)
+ return '<button class="dataset benchCard" onclick="viewTask('+t.id+')"><span class="meta">'+esc(full(s))+'<small>'+(t.closed?'已结束':t.mine?'已评分':'待评分')+'</small></span><strong>'+esc(t.name)+'</strong><span class="summary">'+esc(t.model)+' · '+esc(t.dims.join(' / '))+'</span><span class="bottom">教师 '+t.groups.教师.n+' 人 · 学生 '+t.groups.学生.n+' 人 · 机器已比对<span class="push">查看 '+icon('arrow')+'</span></span></button>'
+ }).join('')||'<div class="empty">'+(tasksData.length?'没有匹配的任务':'暂无评测任务。教师可选择已发布的数据集创建任务。')+'</div>'
+}
 function setupBench(){
  year='';limit=6
- $('#heading').innerHTML='<div class="line"><h1>师生机 Benchmark</h1>'+(teacher()?btn(icon('plus')+'登记评测','register()','btn primary push'):'')+'</div><p>浏览教育技术评测任务，结合教师评价、学生反馈和模型输出，比较同一数据集版本下的表现。</p>'
+ $('#heading').innerHTML='<div class="line"><h1>师生机 Benchmark</h1>'+(teacher()?btn('创建任务','createTask()','btn primary push')+btn('登记已有报告','register()'):'')+'</div><p>选择已发布的样本，对同一份模型回答分别收集教师评分、学生反馈和机器比对结果。</p><div class="line">'+btn('评测任务 · '+tasksData.length,'taskTab(true)',taskMode?'btn primary':'btn')+btn('评测报告','taskTab(false)',taskMode?'btn':'btn primary')+'</div>'
+ if(taskMode){q.placeholder='搜索任务、数据集、模型或维度';$('#filters').innerHTML='';return}
  q.placeholder='搜索评测任务、数据集、模型或报告出处'
  $('#filters').innerHTML=[0,1,2,3].map(i=>'<select aria-label="'+cols[i]+'" onchange="filters['+i+']=this.value;limit=6;render()"><option value="">全部'+cols[i]+'</option>'+opts(unique(reports.map(r=>r[i])))+'</select>').join('')+btn('重置筛选','switchTo(2)','link')
 }
 function benchRender(){
  $('.scroll').hidden=true
+ if(taskMode)return taskCards()
  $('#years').innerHTML=['',...benchYears()].map((y,i)=>'<button aria-pressed="'+(year===y)+'" onclick="year=benchYears()['+(i-1)+']||\'\';limit=6;render()">'+(y||'全部年份')+'</button>').join('')
  let buckets=new Map()
  for(const r of reports){
@@ -486,8 +1041,9 @@ async function send(op,p,done,files=[]){
  if(!res.headers.get('content-type')?.includes('application/json'))throw Error(res.status===413?'每批上传请小于 64 MB':'请求失败（'+res.status+'），请刷新后重试')
  const r=await res.json()
  if(!res.ok)throw Error(r.error)
+ if(r.preview)return done(r)
  if(!r.me){if(op==='logout')return location.reload();return signIn(r.setup)}
- me=r.me;persona=me.role==='学生'?2:0;members=r.members;history=r.logs
+ runs=r.runs;campaigns=r.campaigns;students=r.students;tasksData=r.tasks;templates=r.templates;me=r.me;persona=me.role==='学生'?2:0;members=r.members;history=r.logs
  sources=r.sources;sets=r.sets;reports=r.reports;samples=r.samples
  const src=new Map(sources.map(x=>[x.id,x])),versions=new Map(sets.map(x=>[x.id,x]))
  sets.forEach(x=>x.sample=x.rows[0])
@@ -496,7 +1052,7 @@ async function send(op,p,done,files=[]){
  if(showingExamples){const demo=originalCatalog();sets=demo.sets;reports=demo.reports;descriptions=demo.descriptions}
  else descriptions=new Map()
  done(r)
- }catch(err){if(d.open)warn(err.message);else toast(err.message)}
+ }catch(err){if(d.open)warn(err.message);else if(page===5&&$('#testResult')){$('#testResult').textContent=err.message}else toast(err.message)}
  finally{busy=false}
 }
 const credentials='<label>账号<input class="field" required autocomplete="username" maxlength="32"></label><label>密码<input class="field" type="password" minlength="8" required autocomplete="current-password" placeholder="至少 8 位"></label>'
@@ -510,7 +1066,9 @@ function newMember(){
 }
 $('#user').onclick=()=>modal(me.name,articles({'角色':me.role})+btn('退出登录',"send('logout',{})"))
 d.oncancel=e=>{if(!me)e.preventDefault()}
-function home(){document.body.classList.remove('locked');switchTo(location.hash==='#collect'?0:location.hash==='#benchmarks'?2:1)}
+function showRoute(){let n=routes.indexOf(location.hash.slice(1));switchTo(n<0?4:n,0,true)}
+function home(){document.body.classList.remove('locked');window.onpopstate=showRoute;showRoute()}
+
 function showDemo(){
  d.close()
  const pane=document.createElement('div')
